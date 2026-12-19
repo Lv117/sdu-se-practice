@@ -39,8 +39,8 @@ select{appearance:none;height:100%;margin-left:-32px;padding:0 34px 0 40px;width
 .pill{background:var(--soft);color:var(--blue);font-weight:600;padding:4px 11px;border-radius:6px}
 .kind{border-left:1px solid var(--line);padding-left:14px;line-height:1.1}
 #star{display:block;margin-left:auto;padding:5px 0;white-space:nowrap}
-/* Align the visible star and Chinese glyphs about .38em above the baseline. */
-#star svg{width:1.25em;height:1.25em;vertical-align:-.26em;margin-inline-end:8px}
+/* Raise the star slightly for optical alignment with the Chinese label. */
+#star svg{width:1.25em;height:1.25em;vertical-align:-.22em;margin-inline-end:8px}
 #star[aria-pressed=true]{color:#af7000}
 #star[aria-pressed=true] svg{fill:#ffc34a}
 .stem{font-size:21px;line-height:1.85;font-weight:600;margin:28px 0 30px;display:block;white-space:pre-line;overflow-wrap:anywhere}

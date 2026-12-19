@@ -264,3 +264,10 @@ html{scrollbar-gutter:stable}
 #question{font-family:QuizNumerals,"Segoe UI","Microsoft YaHei",sans-serif}
 #question .numbered,#question .circled{font:inherit;color:inherit;margin:0}
 #question .circled{position:relative;top:-.06em}
+#question .choices b .numbered{
+ font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+}
+#question .choices b .circled{top:-.08em}
+@media(min-width:791px){
+ #question .choices b .numbered{font-size:16px}
+}

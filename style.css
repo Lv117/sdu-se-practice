@@ -262,3 +262,5 @@ html{scrollbar-gutter:stable}
  unicode-range:U+2460-2473;
 }
 #question{font-family:QuizNumerals,"Segoe UI","Microsoft YaHei",sans-serif}
+#question .numbered,#question .circled{font:inherit;color:inherit;margin:0}
+#question .circled{position:relative;top:-.06em}

@@ -16,6 +16,12 @@ const paths={
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 document.querySelectorAll('[data-ico]').forEach(e=>e.innerHTML=icon(e.dataset.ico));
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// Keep the label in one flex item so only the circled glyph moves.
+function numberedText(value){
+  const text=escapeText(value);
+  if(!/[①-⑳]/.test(text))return text;
+  return '<span class="numbered">'+text.replace(/[①-⑳]/g,'<span class="circled">$&</span>')+'</span>';
+}
 const year=$('#year'),type=$('#type'),storageKey='sdu.se.quiz.v1';
 for(let i=2018;i<=2026;i++)year.add(new Option(i===2026?'2026 模拟题':i+' 年',i));
 const bank=new Map(BANK.map(q=>[q.id,q]));
@@ -81,16 +87,16 @@ const picture=(src,alt)=>src?`<button class="picture" data-src="${src}" title="�
 function choices(){
   const sel=picks(q.id),multi=q.key.length>1,tf=q.type==='判断';
   if(!q.key){
-    const lines=q.options.map(o=>Object.entries(o).map(([c,t])=>`<div>${c}．${escapeText(t)}</div>`).join('')).join('');
+    const lines=q.options.map(o=>Object.entries(o).map(([c,t])=>`<div>${c}．${numberedText(t)}</div>`).join('')).join('');
     return `<div class="notes">${lines}</div><p class="warn">不计分 · ${q.reason}</p><button id="reveal" class="outline">${round.seen[q.id]?'收起辨析':'查看参考辨析'}</button>`;
   }
   const c=sel[slot],correct=q.key[slot];
   const prompts={'2022-选择-8':['关键路径长度','关键路径条数','EH 的冗余时间'],'2025-选择-1':['从 A 到 J 的关键路径','从 C 开始的活动的空闲时间']};
-  const tabs=multi?`<div class="blanks">${[...q.key].map((v,i)=>`<button data-slot="${i}" ${i>sel.length?'disabled':''} class="${i===slot?'current ':''}${sel[i]?sel[i]===v?'good':'bad':''}">${q.id==='2026-选择-4'?'ABC'[i]+' 空':'第 '+(i+1)+' 空'}${sel[i]?' · '+sel[i]:''}</button>`).join('')}</div>`:'';
+  const tabs=multi?`<div class="blanks">${[...q.key].map((v,i)=>`<button data-slot="${i}" ${i>sel.length?'disabled':''} class="${i===slot?'current ':''}${sel[i]?sel[i]===v?'good':'bad':''}">${numberedText((q.id==='2026-选择-4'?'ABC'[i]+' 空':'第 '+(i+1)+' 空')+(sel[i]?' · '+sel[i]:''))}</button>`).join('')}</div>`:'';
   return tabs+(prompts[q.id]?'<h3 class="prompt">'+prompts[q.id][slot]+'</h3>':'')+`<div class="choices ${tf?'tf':Object.keys(options(slot)).length>5?'compact':''}">${Object.entries(options(slot)).map(([v,t])=>{
     const style=!c?'':v===correct?'good':v===c?'bad':'';
-    return `<button data-choice="${v}" ${c?'disabled':''} class="${style}"><b>${tf?icon(v==='T'?'ok':'no'):v}</b>${escapeText(t)}${style?icon(style==='good'?'ok':'no'):''}</button>`;
-  }).join('')}</div>`+(multi&&c?`<div class="step"><strong class="${c===correct?'green':'red'}">本空${c===correct?'正确':'错误'} · 答案 ${correct}</strong>${slot+1<q.key.length?'<button class="primary" data-slot="'+(slot+1)+'">下一空 →</button>':''}</div>`:'');
+    return `<button data-choice="${v}" ${c?'disabled':''} class="${style}"><b>${tf?icon(v==='T'?'ok':'no'):numberedText(v)}</b>${numberedText(t)}${style?icon(style==='good'?'ok':'no'):''}</button>`;
+  }).join('')}</div>`+(multi&&c?`<div class="step"><strong class="${c===correct?'green':'red'}">本空${c===correct?'正确':'错误'} · 答案 ${numberedText(correct)}</strong>${slot+1<q.key.length?'<button class="primary" data-slot="'+(slot+1)+'">下一空 →</button>':''}</div>`:'');
 }
 const tfSimple=t=>['对','错','×','√'].includes(t);
 // 只对展开的知识点分项，按主题匹配术语，避免在例句里误标普通词。
@@ -149,7 +155,7 @@ function lessonList(title,text){
 }
 function lesson(){
   const concepts=q.topics.map(([title,text])=>`<h4>${escapeText(title)}</h4>${lessonList(title,text)}`).join('');
-  const original=q.original?`<details><summary>查看修订前的题目</summary><div>${escapeText(q.original)}</div></details>`:'';
+  const original=q.original?`<details><summary>查看修订前的题目</summary><div>${numberedText(q.original)}</div></details>`:'';
   return `<details class="lesson"><summary>详细解释与知识点</summary>${concepts}<small>参考《2026软工内容回顾（附答案）》及本题解析</small></details>${original}`;
 }
 function feedback(){
@@ -157,9 +163,9 @@ function feedback(){
   if(!state||state==='part')return '';
   const good=state==='good',read=state==='read';
   const key=q.type==='判断'?options(0)?.[q.key]:[...q.key].join('、');
-  return `<div class="feedback"><div class="result">${read?'参考辨析':`<strong class="${good?'green':'red'}">${icon(good?'ok':'no')}回答${good?'正确':'错误'}</strong>正确答案　${key}`}</div>
-  ${read||(!tfSimple(q.ref)&&q.ref!==q.key)?`<p class="ref">${escapeText(q.ref.replace(/^（(?:据考点|部分)?改编）\s*/,''))}</p>`:''}
-  <h3>答案解析</h3>${picture(q.extra,'解析配图')}<p>${escapeText(q.explain)}</p>${lesson()}<small>${escapeText(q.source)}</small></div>`;
+  return `<div class="feedback"><div class="result">${read?'参考辨析':`<strong class="${good?'green':'red'}">${icon(good?'ok':'no')}回答${good?'正确':'错误'}</strong>${numberedText('正确答案　'+key)}`}</div>
+  ${read||(!tfSimple(q.ref)&&q.ref!==q.key)?`<p class="ref">${numberedText(q.ref.replace(/^（(?:据考点|部分)?改编）\s*/,''))}</p>`:''}
+  <h3>答案解析</h3>${picture(q.extra,'解析配图')}<p>${numberedText(q.explain)}</p>${lesson()}<small>${escapeText(q.source)}</small></div>`;
 }
 function displayStem(item){
   const stem=item.stem.replace(/^（(?:据考点|部分)?改编）\s*/,'');
@@ -175,7 +181,7 @@ function question(){
   const id=q.id,star=db.stars[id],pos=round.pos,first=ids.findIndex(x=>!status(x)||status(x)==='part');
   return `<div class="meta"><span class="pill">${q.type}题</span><span>${q.year} 年 · 第 ${q.num} 题</span><span class="kind">${q.kind}${q.original&&q.kind==='回忆原题'?' · 修订':''}</span>
   <button id="star" aria-pressed="${!!star}">${icon('star')}${star?'已收藏':'收藏'}</button></div>
-  <h2 class="stem">${escapeText(displayStem(q))}</h2>${picture(q.img,'项目活动图')}
+  <h2 class="stem">${numberedText(displayStem(q))}</h2>${picture(q.img,'项目活动图')}
   ${choices()}<div aria-live="polite">${feedback()}</div>
   ${db.counts[id]?`<div class="history">累计答错 ${db.counts[id]} 次 ${db.wrong[id]?'<button id="remove">移出错题本</button>':''}</div>`:''}
   <footer><button id="prev" class="outline" ${!pos?'disabled':''}>${icon('back')}上一题</button>

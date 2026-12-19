@@ -255,3 +255,10 @@ html{scrollbar-gutter:stable}
  #question footer{gap:5px}
  #question footer button{font-size:13px}
 }
+/* Use symbol faces only for circled numbers, preserving other text. */
+@font-face{
+ font-family:QuizNumerals;
+ src:local("Segoe UI Symbol"),local("Noto Sans Symbols"),local("NotoSansSymbols-Regular");
+ unicode-range:U+2460-2473;
+}
+#question{font-family:QuizNumerals,"Segoe UI","Microsoft YaHei",sans-serif}

@@ -84,6 +84,12 @@ function answer(c){
 }
 const options=i=>q.options[i]||q.options[0];
 const picture=(src,alt)=>src?`<button class="picture" data-src="${src}" title="点击放大"><img src="${src}" alt="${alt}"></button>`:'';
+// Keep the original choice key for grading. Draw its ring independently of the font.
+function choiceMark(key){
+  if(!/^[①-⑳]$/.test(key))return escapeText(key);
+  const number=key.codePointAt(0)-'①'.codePointAt(0)+1;
+  return `<span class="choice-number">${number}</span>`;
+}
 function choices(){
   const sel=picks(q.id),multi=q.key.length>1,tf=q.type==='判断';
   if(!q.key){
@@ -95,7 +101,7 @@ function choices(){
   const tabs=multi?`<div class="blanks">${[...q.key].map((v,i)=>`<button data-slot="${i}" ${i>sel.length?'disabled':''} class="${i===slot?'current ':''}${sel[i]?sel[i]===v?'good':'bad':''}">${numberedText((q.id==='2026-选择-4'?'ABC'[i]+' 空':'第 '+(i+1)+' 空')+(sel[i]?' · '+sel[i]:''))}</button>`).join('')}</div>`:'';
   return tabs+(prompts[q.id]?'<h3 class="prompt">'+prompts[q.id][slot]+'</h3>':'')+`<div class="choices ${tf?'tf':Object.keys(options(slot)).length>5?'compact':''}">${Object.entries(options(slot)).map(([v,t])=>{
     const style=!c?'':v===correct?'good':v===c?'bad':'';
-    return `<button data-choice="${v}" ${c?'disabled':''} class="${style}"><b>${tf?icon(v==='T'?'ok':'no'):numberedText(v)}</b>${numberedText(t)}${style?icon(style==='good'?'ok':'no'):''}</button>`;
+    return `<button data-choice="${v}" ${c?'disabled':''} class="${style}"><b>${tf?icon(v==='T'?'ok':'no'):choiceMark(v)}</b>${numberedText(t)}${style?icon(style==='good'?'ok':'no'):''}</button>`;
   }).join('')}</div>`+(multi&&c?`<div class="step"><strong class="${c===correct?'green':'red'}">本空${c===correct?'正确':'错误'} · 答案 ${numberedText(correct)}</strong>${slot+1<q.key.length?'<button class="primary" data-slot="'+(slot+1)+'">下一空 →</button>':''}</div>`:'');
 }
 const tfSimple=t=>['对','错','×','√'].includes(t);

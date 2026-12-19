@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/terms.html
+!/app.js
+!/style.css
+!/terms.css
+!/terms.js
+!/terms-data.js
+!/bank.js
+!/sync.js
+!/images/
+!/images/image10.png
+!/images/image11.png
+!/images/image3.jpeg

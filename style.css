@@ -255,21 +255,12 @@ html{scrollbar-gutter:stable}
  #question footer{gap:5px}
  #question footer button{font-size:13px}
 }
-/* Use symbol faces only for circled numbers, preserving other text. */
+/* CJK circled digits share the baseline and em size of the surrounding text. */
 @font-face{
  font-family:QuizNumerals;
- src:local("Segoe UI Symbol"),local("Noto Sans Symbols"),local("NotoSansSymbols-Regular");
+ src:url("fonts/quiz-numerals.woff2") format("woff2");
+ font-display:swap;
  unicode-range:U+2460-2473;
 }
 #question{font-family:QuizNumerals,"Segoe UI","Microsoft YaHei",sans-serif}
-#question .numbered,#question .circled{font:inherit;color:inherit;margin:0}
-#question .circled{position:relative;top:-.06em}
-.choice-number{
- display:grid;place-items:center;width:16px;height:16px;
- border-radius:50%;box-shadow:inset 0 0 0 1.3px currentColor;
- font:700 11px/1 Arial,sans-serif;padding-top:1px;
- transform:translateY(.4px);
-}
-@media(max-width:790px){
- .choice-number{width:15px;height:15px}
-}
+.choices .numbered-choice{line-height:32px}

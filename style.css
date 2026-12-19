@@ -243,16 +243,15 @@ html{scrollbar-gutter:stable}
  .choices{gap:10px}
  .choices button{padding:10px;gap:9px}
  .feedback{margin-top:16px;padding:14px;line-height:1.75}
- #question footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;white-space:nowrap;margin-top:18px;padding-top:15px}
+ #question footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,5vw,24px);white-space:nowrap;margin-top:18px;padding-top:15px}
  #question footer button{min-width:0;padding:0 3px;gap:3px;min-height:44px;font-size:14px}
- footer>span{font-size:14px;font-variant-numeric:tabular-nums}
+ footer>span{min-width:3.6em;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
  footer b{font-size:16px}
  footer svg{width:16px;height:16px}
 }
 @media(max-width:365px){
  .tools #reset svg,footer svg{display:none}
  .tools #order button,.tools #syncButton,.tools #syncButton+#reset{font-size:12px}
- #question footer{gap:5px}
  #question footer button{font-size:13px}
 }
 /* CJK circled digits share the baseline and em size of the surrounding text. */

@@ -85,7 +85,7 @@
        await request({message:'Sync '+kind,sha:file.sha,content});
      }
      if(token!==t)return;
-     base=combined;localStorage.setItem(baseKey,JSON.stringify(base));
+     base=structuredClone(combined);localStorage.setItem(baseKey,JSON.stringify(base));
      const next=merge(local,current(),combined);
      if(!same(next,current())){
        previous=JSON.stringify(next);
@@ -113,3 +113,4 @@
  setInterval(()=>{if(!document.hidden)sync()},20000);
  if(token)sync();
 })();
+

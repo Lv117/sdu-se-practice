@@ -38,7 +38,9 @@ select{appearance:none;height:100%;margin-left:-32px;padding:0 34px 0 40px;width
 .meta{font-size:14px;gap:14px;color:var(--muted);flex-wrap:wrap}
 .pill{background:var(--soft);color:var(--blue);font-weight:600;padding:4px 11px;border-radius:6px}
 .kind{border-left:1px solid var(--line);padding-left:14px;line-height:1.1}
-#star{margin-left:auto;padding:5px 0}
+#star{display:block;margin-left:auto;padding:5px 0;white-space:nowrap}
+/* Align the visible star and Chinese glyphs about .38em above the baseline. */
+#star svg{width:1.25em;height:1.25em;vertical-align:-.26em;margin-inline-end:8px}
 #star[aria-pressed=true]{color:#af7000}
 #star[aria-pressed=true] svg{fill:#ffc34a}
 .stem{font-size:21px;line-height:1.85;font-weight:600;margin:28px 0 30px;display:block;white-space:pre-line;overflow-wrap:anywhere}
@@ -130,7 +132,7 @@ label{min-width:0}#order{grid-column:1/-1;grid-row:2;justify-self:start}
 #order button{padding:0 10px;gap:5px}#reset{grid-area:2/2;justify-self:end;padding:5px 0;gap:4px}
 #question{padding:20px 17px;border-radius:13px}.stem{font-size:18px;margin:21px 0;line-height:1.75}
 .meta{gap:8px;font-size:12px}.kind{padding-left:8px}.pill{padding:4px 7px}
-#star{gap:3px}.choices button{padding:12px;gap:10px;font-size:15px}.tf button{height:64px;font-size:17px}
+#star svg{margin-inline-end:3px}.choices button{padding:12px;gap:10px;font-size:15px}.tf button{height:64px;font-size:17px}
 .tf{margin-bottom:22px;gap:10px}footer{margin-top:23px;padding-top:18px}footer button{font-size:14px;padding:9px 13px}
 .feedback{padding:15px}.result{gap:10px}.grid{gap:9px}.grid button{max-height:45px;aspect-ratio:auto;height:39px}
 }

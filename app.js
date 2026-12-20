@@ -52,7 +52,7 @@ function loadRound(reset=false){
   const available=BANK.filter(r=>(!db.year||r.year==db.year)&&(!db.type||r.type===db.type)&&
     [r.key,db.wrong[r.id],db.stars[r.id],!r.key][db.mode]).map(r=>r.id);
   const last=round.order[round.pos];
-  ids=db.random?round.order.filter(id=>available.includes(id)).concat(shuffle(available.filter(id=>!round.order.includes(id)))):available;
+  ids=db.random===2?reviewTopics.sort(available):db.random===1?round.order.filter(id=>available.includes(id)).concat(shuffle(available.filter(id=>!round.order.includes(id)))):available;
   round.order=ids;
   move(ids.includes(last)?ids.indexOf(last):Math.min(round.pos,ids.length-1));
 }
@@ -203,6 +203,7 @@ function render(){
   $('#nav').innerHTML=modes.map((m,i)=>i===3&&!hasPending?'':`<button data-mode="${i}" class="${i===db.mode?'active':''}">${m}${i===1||i===2?`<sup>${Object.keys(i===1?db.wrong:db.stars).length}</sup>`:''}</button>`).join('');
   document.querySelectorAll('[data-order]').forEach(b=>b.classList.toggle('active',b.dataset.order==db.random));
   $('#question').innerHTML=question();
+  if(db.random===2)reviewTopics.show($('#question'),ids,round.pos,move);
   const count=s=>ids.filter(id=>status(id)===s).length;
   const right=count('good'),wrong=count('bad'),read=count('read'),total=right+wrong,done=total+read;
   const pct=Math.round(done*100/(ids.length||1));
@@ -254,7 +255,7 @@ $('#file').onchange=async e=>{
   try{
     const x=JSON.parse(await file.text());
     const valid=id=>bank.has(id);
-    if(!modes[x.mode]||![0,1].includes(x.random)||![...year.options].some(o=>o.value===x.year)||![...type.options].some(o=>o.value===x.type))throw Error();
+    if(!modes[x.mode]||![0,1,2].includes(x.random)||![...year.options].some(o=>o.value===x.year)||![...type.options].some(o=>o.value===x.type))throw Error();
     for(const dict of [x.counts,x.wrong,x.stars]){
       if(!Object.keys(dict).every(id=>valid(id)&&(dict[id]===true||Number.isSafeInteger(dict[id]))))throw Error();
     }

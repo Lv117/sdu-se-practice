@@ -14,7 +14,12 @@ function load(reset=false){
   const key=state.year+'-'+state.random;
   const names=TERMS.filter(t=>!state.year||t.years.includes(+state.year)).map(t=>t.name);
   round=state.rounds[key];
-  if(reset||!round||round.order.length!==names.length||round.order.some(n=>!names.includes(n))){
+  if(state.random==='topics'){
+    const current=round?.order[round.pos];
+    const seen=reset?[]:(round?.seen||[]).filter(n=>names.includes(n));
+    reviewTopics.sort(names);
+    round=state.rounds[key]={order:names,pos:reset?0:Math.max(0,names.indexOf(current)),seen};
+  }else if(reset||!round||round.order.length!==names.length||round.order.some(n=>!names.includes(n))){
     if(state.random)for(let i=names.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [names[i],names[j]]=[names[j],names[i]];
@@ -23,7 +28,8 @@ function load(reset=false){
   }
   $('year').value=state.year;
   $('seq').classList.toggle('active',!state.random);
-  $('mix').classList.toggle('active',state.random);
+  $('mix').classList.toggle('active',state.random===true);
+  $('topics').classList.toggle('active',state.random==='topics');
   go(round.pos);
 }
 function go(i){
@@ -32,6 +38,7 @@ function go(i){
 }
 function render(){
   const {order,pos,seen}=round;
+  reviewTopics.show($('question'),state.random==='topics'?order:null,pos,go);
   const card=cards.get(order[pos]);
   $('name').textContent=card.name;
   $('chapter').textContent='第 '+Number(card.chapter.slice(7))+' 章';
@@ -77,6 +84,7 @@ $('show').onclick=()=>{
   render();
 };
 $('year').onchange=e=>{state.year=e.target.value;load()};
+$('topics').onclick=()=>{state.random='topics';load()};
 $('mix').onclick=()=>{state.random=true;load()};
 $('seq').onclick=()=>{state.random=false;load()};
 $('prev').onclick=()=>go(round.pos-1);

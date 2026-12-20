@@ -222,6 +222,17 @@ html{scrollbar-gutter:stable}
  .sections{padding:3px;gap:2px}.sections a{padding:7px 8px;font-size:13px}
 }
 
+/* Align the switch and book with the visible center of the Chinese labels. */
+.bar h1 svg{position:relative;top:.6px}
+@media(min-width:791px){
+ .sections{position:relative;top:.6px}
+ .sections a{padding-block:6.75px 7.25px}
+}
+@media(min-width:381px) and (max-width:790px){
+ .sections{position:relative;top:.5px}
+ .sections a{padding-block:6.5px 7.5px}
+}
+
 #syncButton{margin-left:auto;padding:8px 12px;border-radius:9px;background:#eaf0ff;color:var(--blue);font-size:14px;white-space:nowrap}
 #syncButton+#reset{margin-left:0;white-space:nowrap}
 #syncBox{line-height:1.6;max-height:90dvh}

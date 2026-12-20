@@ -3,7 +3,11 @@ const $=id=>document.getElementById(id);
 const storage='sdu.se.terms.v1';
 const cards=new Map(TERMS.map(t=>[t.name,t]));
 // Keep the original name as the key for saved rounds, favorites and topic lookup.
-const displayName=name=>name==='非功能需求（质量需求）'?'非功能性需求':name;
+const labels=new Map([
+  ['功能需求','功能性需求'],
+  ['非功能需求（质量需求）','非功能性需求']
+]);
+const displayName=name=>labels.get(name)??name;
 let state={year:'',random:false,rounds:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(storage)))}catch{}
 let round,shown=false;

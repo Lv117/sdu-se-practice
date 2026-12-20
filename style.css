@@ -19,7 +19,7 @@ nav button{height:100%;position:relative;color:#53617a;font-weight:500;gap:5px}
 nav .active,button:not(:disabled):hover{color:var(--blue)}
 nav .active{font-weight:650}
 nav .active:after{content:'';height:3px;background:var(--blue);position:absolute;bottom:0;left:0;right:0;border-radius:4px}
-sup{background:#f0f3f8;font:600 12px/19px 'Segoe UI',sans-serif;border-radius:10px;min-width:19px}
+nav sup{position:relative;top:.5px;background:#f0f3f8;font:600 12px/19px 'Segoe UI',sans-serif;border-radius:10px;min-width:19px}
 #save{margin-left:auto;font-size:13px;color:var(--muted)}
 .tools{gap:12px;margin:27px 0 20px;font-size:14px}
 label,#order{background:white;border:1px solid #dce3ee;height:42px;border-radius:9px}
@@ -125,6 +125,7 @@ aside section{padding:18px}.grid{gap:6px}#question{padding:24px}
 .layout{display:block}aside{margin-top:16px;gap:16px}
 .wrap{width:min(92%,650px)}.bar{display:block;height:auto;padding-top:15px}
 h1{font-size:19px}h1 svg{width:31px;height:31px}h1 span{font-size:14px}
+nav sup{top:0;transform:translateY(-.33px)}
 nav{height:51px;justify-content:space-between;margin-top:6px;gap:4px;font-size:14px}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 .tools select,#type{width:calc(100% + 32px);min-width:0}

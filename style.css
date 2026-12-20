@@ -267,7 +267,9 @@ html{scrollbar-gutter:stable}
 .choices .numbered-choice{line-height:32px}
 .topic-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
 .topic-row label{min-width:0;width:238px;font-size:14px}
-.topic-row select{width:calc(100% + 32px);min-width:0}
+.topic-row label span,.topic-row select{color:var(--blue)}
+.topic-row select{width:calc(100% + 32px);min-width:0;font-weight:600}
+.topic-row option:not(:checked){color:#263955;font-weight:400}
 @media(max-width:370px){.topic-row select{padding-left:34px;padding-right:24px;font-size:13px}.topic-row label:after{right:10px}}
 .topic-row>span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 @media(max-width:1000px){#order button{padding:0 9px;gap:4px}}

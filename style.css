@@ -156,35 +156,35 @@ small#save svg{width:14px}
 .backups button:hover,.backups #export:hover{background:#e1edff;border-color:#98baff;color:var(--blue)}
 
 /* 筛选菜单，旧浏览器保留系统选择器 */
-.tools label{transition:border-color .15s,box-shadow .15s}
-.tools label:hover{border-color:#a6bff3}
-.tools label:focus-within{border-color:#6998fc;box-shadow:0 0 0 3px #2463eb18}
-.tools label:focus-within span{color:var(--blue)}
-.tools select:focus{outline:none}
-.tools label:has(select:open)::after{transform:rotate(225deg);top:18px;border-color:var(--blue)}
+:is(.tools,.topic-row) label{transition:border-color .15s,box-shadow .15s}
+:is(.tools,.topic-row) label:hover{border-color:#a6bff3}
+:is(.tools,.topic-row) label:focus-within{border-color:#6998fc;box-shadow:0 0 0 3px #2463eb18}
+:is(.tools,.topic-row) label:focus-within span{color:var(--blue)}
+:is(.tools,.topic-row) select:focus{outline:none}
+:is(.tools,.topic-row) label:has(select:open)::after{transform:rotate(225deg);top:18px;border-color:var(--blue)}
 @supports (appearance:base-select){
-  .tools select,.tools select::picker(select){appearance:base-select}
-  .tools select{display:flex;align-items:center;justify-content:flex-start;white-space:nowrap;border-radius:9px}
-  .tools select::picker-icon{display:none}
-  .tools select::picker(select){
+  :is(.tools,.topic-row) select,:is(.tools,.topic-row) select::picker(select){appearance:base-select}
+  :is(.tools,.topic-row) select{display:flex;align-items:center;justify-content:flex-start;white-space:nowrap;border-radius:9px}
+  :is(.tools,.topic-row) select::picker-icon{display:none}
+  :is(.tools,.topic-row) select::picker(select){
     margin-block:6px;padding:6px;min-width:anchor-size(width);width:max-content;
     border:1px solid #e0e7f1;border-radius:13px;background:#fff;
     box-shadow:0 12px 32px #1c38571c,0 3px 8px #1c385709;
     max-height:min(420px,65dvh);overflow-y:auto;scrollbar-width:thin;
     font:inherit;color:#263955
   }
-  .tools option{display:flex;align-items:center;gap:12px;min-height:37px;padding:7px 12px;
+  :is(.tools,.topic-row) option{display:flex;align-items:center;gap:12px;min-height:37px;padding:7px 12px;
     border-radius:8px;cursor:pointer;font-size:14px;line-height:1.5;white-space:nowrap}
-  .tools option::checkmark{display:none}
-  .tools option:hover{background:#f3f6fb}
-  .tools option:focus-visible:not(:checked){outline:2px solid #a6c4ff;outline-offset:-2px}
-  .tools option:checked{outline:none;background:#eaf2ff;color:var(--blue);font-weight:600}
-  .tools option::after{content:'';margin-left:auto;width:10px;height:5px;border:solid transparent;
+  :is(.tools,.topic-row) option::checkmark{display:none}
+  :is(.tools,.topic-row) option:hover{background:#f3f6fb}
+  :is(.tools,.topic-row) option:focus-visible:not(:checked){outline:2px solid #a6c4ff;outline-offset:-2px}
+  :is(.tools,.topic-row) option:checked{outline:none;background:#eaf2ff;color:var(--blue);font-weight:600}
+  :is(.tools,.topic-row) option::after{content:'';margin-left:auto;width:10px;height:5px;border:solid transparent;
     border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
-  .tools option:checked::after{border-color:currentColor}
+  :is(.tools,.topic-row) option:checked::after{border-color:currentColor}
   .tools option:first-child{margin-bottom:4px}
   #year option:last-child{margin-top:4px}
-  @media(max-width:790px){.tools option{min-height:43px}.tools select{font-size:14px}}
+  @media(max-width:790px){:is(.tools,.topic-row) option{min-height:43px}:is(.tools,.topic-row) select{font-size:14px}}
 }
 @media(max-width:370px){.tools select{padding-left:34px;padding-right:20px;font-size:13px}.tools label:after{right:10px}}
 
@@ -266,8 +266,10 @@ html{scrollbar-gutter:stable}
 #question{font-family:QuizNumerals,"Segoe UI","Microsoft YaHei",sans-serif}
 .choices .numbered-choice{line-height:32px}
 .topic-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
-.topic-row select{appearance:auto;width:auto;min-width:0;margin:0;padding:4px 0;font-weight:600;color:var(--blue)}
-.topic-row span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.topic-row label{min-width:0;width:238px;font-size:14px}
+.topic-row select{width:calc(100% + 32px);min-width:0}
+@media(max-width:370px){.topic-row select{padding-left:34px;padding-right:24px;font-size:13px}.topic-row label:after{right:10px}}
+.topic-row>span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 @media(max-width:1000px){#order button{padding:0 9px;gap:4px}}
 @media(max-width:790px){
 

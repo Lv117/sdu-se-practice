@@ -51,7 +51,10 @@ const reviewTopics=(()=>{
      if(current)counter.textContent=(pos-start+1)+' / '+count;
    }
    menu.onchange=()=>jump(Number(menu.value));
-   row.append(menu,counter);
+   const label=document.createElement('label'),icon=document.createElement('span');
+   icon.append(document.querySelector('#order button:last-child svg').cloneNode(true));
+   label.append(icon,menu);
+   row.append(label,counter);
    host.prepend(row);
  }
  return {sort,show};

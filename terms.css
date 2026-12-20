@@ -1,3 +1,5 @@
+#question .meta{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+#years{overflow-wrap:anywhere}
 #name{font-size:21px;font-weight:600;margin:24px 0 14px;line-height:1.45}
 
 #sentence{font-size:19px;line-height:2.45;min-height:140px;overflow-wrap:anywhere}

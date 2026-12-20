@@ -3,11 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>软件工程 · 名词解释</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
-<link rel="stylesheet" href="style.css?v=expand1"><link rel="stylesheet" href="terms.css?v=recall1">
-<script defer src="terms-data.js?v=recall1"></script><script defer src="topics.js?v=2"></script><script defer src="terms.js?v=topics1"></script>
+<link rel="stylesheet" href="style.css?v=stars1"><link rel="stylesheet" href="terms.css?v=stars1">
+<script defer src="terms-data.js?v=recall1"></script><script defer src="topics.js?v=2"></script><script defer src="terms.js?v=stars1"></script>
 <script defer src="sync.js"></script></head><body>
 <header><div class="wrap bar"><h1><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2563eb"/><path d="M7 10Q13 9 18 12Q23 9 29 10V25Q23 24 18 27Q13 24 7 25ZM18 12V27" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>软件工程</h1>
 <div class="sections" role="navigation" aria-label="练习板块"><a class="index-entry" href="index.html">选择判断</a><a class="terms-entry" href="terms.html" aria-current="page">名词解释</a></div>
+<nav id="termNav" aria-label="名词练习范围"><button id="allTerms">题库练习</button><button id="favorites">我的收藏<sup id="count">0</sup></button></nav>
 <small id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H4z M8 3v6h8V3 M8 21v-7h9v7"/></svg><span id="saved"></span></small></div></header>
 <main class="wrap">
 <div class="tools">
@@ -17,15 +18,19 @@
 </div>
 <div class="layout">
 <section class="panel" id="question">
-<div class="meta"><span class="pill" id="chapter"></span><span id="years"></span></div>
+<div id="empty" class="empty" hidden><h2></h2><p></p><button class="primary" id="clear"></button></div>
+<div id="termCard">
+<div class="meta"><span class="pill" id="chapter"></span><span id="years"></span>
+<button id="star" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z"/></svg><span>收藏</span></button></div>
 <h2 id="name"></h2>
 <div id="sentence" aria-live="polite"></div>
 <button class="primary" id="show">查看答案</button>
 <div id="source" hidden><small>原句摘自《2026软工内容回顾（附答案）》</small><details id="recall" hidden><summary>回忆原题情况说明</summary><div id="note"></div></details></div>
 <footer><button class="outline" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一词</button><span id="pos"></span><button class="primary" id="next"><span id="nextLabel">下一词</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></footer>
+</div>
 </section>
 <aside><section class="panel" id="stats"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7 M12 20V4 M19 20V9"/></svg>本轮已查看<span id="total"></span></h2><progress></progress></section>
 <section class="panel" id="sheet"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>名词目录<span id="size"></span></h2><div id="list"></div></section></aside>
 </div></main>
-<dialog id="confirm"><h2>重置本轮名词进度？</h2><p>清除当前年份和顺序下的查看记录。选择判断的进度会保留。</p><form method="dialog"><button value="no">取消</button><button class="primary" value="yes">确认重置</button></form></dialog>
+<dialog id="confirm"><h2>重置本轮名词进度？</h2><p>只清除当前练习范围、年份和模式下的查看记录，保留收藏。</p><form method="dialog"><button value="no">取消</button><button class="primary" value="yes">确认重置</button></form></dialog>
 </body></html>

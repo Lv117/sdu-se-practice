@@ -220,12 +220,12 @@ html{scrollbar-gutter:stable}
 .sections a[aria-current]{color:white;background:var(--blue);box-shadow:0 2px 4px #205ee82b}
 .sections a:focus-visible{outline:2px solid #78a4ff;outline-offset:2px}
 .bar #saved{margin:0 0 0 auto;font-size:13px}
-@media(max-width:1000px){.bar{gap:20px}#nav{gap:16px}.bar #saved,small#save{display:none}}
+@media(max-width:1000px){.bar{gap:20px}.bar nav{gap:16px}.bar #saved,small#save{display:none}}
 @media(max-width:790px){
  .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0;padding:12px 0;height:auto}
  .sections a{padding:7px 12px;font-size:14px}
- .bar:has(#nav){padding-bottom:0}
- #nav{width:100%;gap:4px;height:45px}
+ .bar:has(nav){padding-bottom:0}
+ .bar nav{width:100%;gap:4px;height:45px}
 }
 @media(max-width:380px){
  .bar h1{font-size:16px;gap:5px}.bar h1 svg{width:27px;height:27px}

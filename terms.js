@@ -11,21 +11,33 @@ function save(){
   catch{$('saved').textContent='浏览器未允许保存本地进度'}
 }
 function load(reset=false){
-  const key=state.year+'-'+state.random;
-  const names=TERMS.filter(t=>!state.year||t.years.includes(+state.year)).map(t=>t.name);
-  round=state.rounds[key];
-  if(state.random==='topics'){
-    const current=round?.order[round.pos];
-    const seen=reset?[]:(round?.seen||[]).filter(n=>names.includes(n));
-    reviewTopics.sort(names);
-    round=state.rounds[key]={order:names,pos:reset?0:Math.max(0,names.indexOf(current)),seen};
-  }else if(reset||!round||round.order.length!==names.length||round.order.some(n=>!names.includes(n))){
-    if(state.random)for(let i=names.length-1;i>0;i--){
+  state.stars??={};
+  state.mode??=0;
+  const favorites=state.mode===2;
+  // Keep the original keys for existing full-bank rounds.
+  const key=(favorites?'stars/':'')+state.year+'-'+state.random;
+  const names=TERMS.filter(t=>(!favorites||state.stars[t.name])&&
+    (!state.year||t.years.includes(+state.year))).map(t=>t.name);
+  const old=reset?null:state.rounds[key];
+  const current=old?.order[old.pos];
+  const seen=(old?.seen||[]).filter(n=>names.includes(n));
+  let order=names;
+  if(state.random==='topics')reviewTopics.sort(order);
+  else if(state.random){
+    const kept=(old?.order||[]).filter(n=>names.includes(n));
+    const added=names.filter(n=>!kept.includes(n));
+    for(let i=added.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
-      [names[i],names[j]]=[names[j],names[i]];
+      [added[i],added[j]]=[added[j],added[i]];
     }
-    round=state.rounds[key]={order:names,pos:0,seen:[]};
+    order=kept.concat(added);
   }
+  const pos=order.includes(current)?order.indexOf(current):Math.max(0,Math.min(old?.pos||0,order.length-1));
+  round=state.rounds[key]={order,pos,seen};
+  $('allTerms').classList.toggle('active',!favorites);
+  $('favorites').classList.toggle('active',favorites);
+  $('allTerms').setAttribute('aria-pressed',String(!favorites));
+  $('favorites').setAttribute('aria-pressed',String(favorites));
   $('year').value=state.year;
   $('seq').classList.toggle('active',!state.random);
   $('mix').classList.toggle('active',state.random===true);
@@ -39,7 +51,24 @@ function go(i){
 function render(){
   const {order,pos,seen}=round;
   reviewTopics.show($('question'),state.random==='topics'?order:null,pos,go);
+  $('total').textContent=seen.length+' / '+order.length;
+  const bar=document.querySelector('progress');bar.max=order.length||1;bar.value=seen.length;
+  $('size').textContent='共 '+order.length+' 词';
+  const list=$('list');
   const card=cards.get(order[pos]);
+  updateStar();
+  $('termCard').hidden=!card;
+  $('empty').hidden=!!card;
+  $('reset').disabled=!card;
+  if(!card){
+    list.replaceChildren();
+    const filtered=!!state.year;
+    $('empty').querySelector('h2').textContent=filtered?'当前筛选下没有词条':'还没有收藏词条';
+    $('empty').querySelector('p').textContent=filtered?'可以调整年份再试。':'点击词条右上角的星标即可收藏。';
+    $('clear').textContent=filtered?'清除筛选':'返回题库练习';
+    save();
+    return;
+  }
   $('name').textContent=card.name;
   $('chapter').textContent='第 '+Number(card.chapter.slice(7))+' 章';
   $('years').textContent=card.years.join('、')+' 年';
@@ -61,10 +90,6 @@ function render(){
   $('prev').disabled=pos===0;
   $('nextLabel').textContent=pos<order.length-1?'下一词':seen.length===order.length?'再练一轮':seen.length===pos&&!seen.includes(card.name)?'最后一词':'继续未看';
   $('next').disabled=$('nextLabel').textContent==='最后一词';
-  $('total').textContent=seen.length+' / '+order.length;
-  const bar=document.querySelector('progress');bar.max=order.length;bar.value=seen.length;
-  $('size').textContent='共 '+order.length+' 词';
-  const list=$('list');
   list.replaceChildren(...order.map((name,i)=>{
     const b=document.createElement('button'),n=document.createElement('i');
     n.textContent=String(i+1).padStart(2,'0');b.append(n,name);
@@ -77,6 +102,27 @@ function render(){
   if(offset<0||offset+active.offsetHeight>list.clientHeight)list.scrollTop+=offset-list.clientHeight/2;
   save();
 }
+function updateStar(){
+  const starred=!!state.stars[round.order[round.pos]];
+  $('count').textContent=TERMS.filter(t=>state.stars[t.name]).length;
+  $('star').setAttribute('aria-pressed',String(starred));
+  $('star').querySelector('span').textContent=starred?'已收藏':'收藏';
+}
+$('star').onclick=()=>{
+  const name=round.order[round.pos];
+  if(state.stars[name])delete state.stars[name];
+  else state.stars[name]=true;
+  if(state.mode===2)return load();
+  updateStar();
+  save();
+};
+$('allTerms').onclick=()=>{state.mode=0;load()};
+$('favorites').onclick=()=>{state.mode=2;load()};
+$('clear').onclick=()=>{
+  if(state.year)state.year='';
+  else state.mode=0;
+  load();
+};
 $('show').onclick=()=>{
   shown=!shown;
   const name=round.order[round.pos];

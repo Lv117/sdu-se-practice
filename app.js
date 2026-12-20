@@ -19,6 +19,7 @@ const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const year=$('#year'),type=$('#type'),storageKey='sdu.se.quiz.v1';
 for(let i=2018;i<=2026;i++)year.add(new Option(i===2026?'2026 模拟题':i+' 年',i));
 const bank=new Map(BANK.map(q=>[q.id,q]));
+const hasPending=BANK.some(item=>!item.key);
 const modes=['题库练习','错题本','我的收藏','存疑题'];
 let db={mode:0,year:'',type:'',random:0,rounds:{},stars:{},wrong:{},counts:{}};
 try{
@@ -43,6 +44,8 @@ function shuffle(a){
   return a;
 }
 function loadRound(reset=false){
+  // Retain old read-only rounds for backup imports and sync. Only picks count on scored items.
+  if(db.mode===3&&!hasPending)db.mode=0;
   active=[db.mode,db.year,db.type,db.random].join('/');
   if(reset)delete db.rounds[active];
   round=db.rounds[active]??={order:[],pos:0,picks:{},seen:{}};
@@ -107,7 +110,7 @@ const lessonTerms={
  '关键路径与活动总时差':'里程碑 活动 关键路径 最短工期 最早时刻 最大值 回溯 最迟时刻 最小值 最早开始 最迟开始 总时差',
  '耦合':'耦合 内容耦合 公共耦合 控制耦合 标记耦合（特征耦合） 数据耦合 非耦合',
  'UML 图的用途':'类图 对象图 构件图 用例图 活动图 状态图 序列图（顺序图） 协作图（通信图） 序列图 协作图',
- '分阶段开发':'增量开发 迭代开发',
+ '分阶段开发':'增量开发 迭代开发 瀑布模型 抛弃式原型',
  '规模与复杂性':'状态、算法和交互 协调成本 净产量',
  '集成测试':'集成测试 调用方向 自底向上 驱动模块 自顶向下 桩模块',
  '接口与实现':'接口 实现类 虚线空心三角 实线空心三角',
@@ -117,7 +120,7 @@ const lessonTerms={
  '需求规格说明':'初步可行性研究 软件需求规格说明书（SRS）',
  'UML、UP 与 RUP':'UML UP RUP',
  '白盒测试覆盖':'语句覆盖 判定覆盖 条件覆盖 条件组合覆盖 逻辑与 互不推出',
- '瀑布模型':'按阶段推进 需求与设计 复审 后期需求变化',
+ '瀑布模型':'按阶段推进 需求与设计 复审 后期需求变化 推迟物理实现 阶段间的依赖性 阶段复审',
  '数据流图':'外部实体 加工 数据存储 数据流 数据源 原始数据 控制流 订单库',
  '需求与约束':'功能需求 非功能需求 设计约束 过程约束',
  '用例关系与箭头':'执行者 用例 泛化 «include» «extend» 实线空心三角 虚线普通箭头',
@@ -128,7 +131,12 @@ const lessonTerms={
  '确认与试用':'基准测试 引导测试 α测试 β测试',
  '边界值分析':'等价类 边界值分析 边界内侧 端点 刚越界',
  '编程与可维护性':'可维护性 算法和数据结构',
- '螺旋模型':'螺旋模型 风险管理 操作概念',
+ '螺旋模型':'螺旋模型 风险管理 操作概念 简要设想 风险分析',
+ '对象与封装':'对象 标识 状态 行为 封装 接口 数据结构 属性值 方法 实例',
+ '模块间的数据共享':'公共耦合 公共数据存储区 数据耦合 标记耦合 外部耦合 内容耦合',
+ '软件维护':'改正性维护 适应性维护 完善性维护 预防性维护',
+ '统一过程':'UP UML 用例驱动 以基本架构为中心 迭代 增量 集成',
+ '可维护性与测试':'可维护性 维护测试 质量测试 恢复测试 压力测试',
  '抽象':'抽象 接口',
  '软件开发成果':'程序 数据 文档'
 };
@@ -154,8 +162,9 @@ function lessonList(title,text){
 }
 function lesson(){
   const concepts=q.topics.map(([title,text])=>`<h4>${escapeText(title)}</h4>${lessonList(title,text)}`).join('');
+  const recall=q.recall?`<details class="recall"><summary>回忆原题情况说明</summary><div>${escapeText(q.recall)}</div></details>`:'';
   const original=q.original?`<details><summary>查看修订前的题目</summary><div>${escapeText(q.original)}</div></details>`:'';
-  return `<details class="lesson"><summary>详细解释与知识点</summary>${concepts}<small>参考《2026软工内容回顾（附答案）》及本题解析</small></details>${original}`;
+  return `<details class="lesson"><summary>详细解释与知识点</summary>${concepts}<small>参考《2026软工内容回顾（附答案）》及本题解析</small></details>${recall}${original}`;
 }
 function feedback(){
   const state=status(q.id);
@@ -170,7 +179,9 @@ function displayStem(item){
   const stem=item.stem.replace(/^（(?:据考点|部分)?改编）\s*/,'');
   if(item.type==='选择'){
     // 仅统一作答空位，保留函数调用、变量名和多空编号。
-    return stem.replace(/（[ \t　]*）|(?<![\w.])\([ \t　]*\)|[_＿]{3,}/g,'（　）');
+    const normalized=stem.replace(/（[ \t　]*）|(?<![\w.])\([ \t　]*\)|[_＿]{3,}/g,'（　）');
+    if(item.key.length===1&&!normalized.includes('（　）'))return normalized.replace(/[？。]?$/,'（　）。');
+    return normalized;
   }
   if(item.type!=='判断')return stem;
   return stem.replace(/\s*[（(]\s*[）)]\s*/g,'').replace('追加错误处理。应从','追加错误处理，应从');
@@ -189,7 +200,7 @@ function question(){
 }
 function render(){
   year.value=db.year;type.value=db.type;
-  $('#nav').innerHTML=modes.map((m,i)=>`<button data-mode="${i}" class="${i===db.mode?'active':''}">${m}${i===1||i===2?`<sup>${Object.keys(i===1?db.wrong:db.stars).length}</sup>`:''}</button>`).join('');
+  $('#nav').innerHTML=modes.map((m,i)=>i===3&&!hasPending?'':`<button data-mode="${i}" class="${i===db.mode?'active':''}">${m}${i===1||i===2?`<sup>${Object.keys(i===1?db.wrong:db.stars).length}</sup>`:''}</button>`).join('');
   document.querySelectorAll('[data-order]').forEach(b=>b.classList.toggle('active',b.dataset.order==db.random));
   $('#question').innerHTML=question();
   const count=s=>ids.filter(id=>status(id)===s).length;

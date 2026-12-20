@@ -6,7 +6,7 @@
 #sentence .answer{background:#edf4ff;border-radius:5px 5px 0 0}
 #show{margin:24px auto 4px;min-width:170px}
 #source{text-align:center}
-#note:empty{display:none}
+#recall{text-align:left;line-height:1.75;overflow-wrap:anywhere}
 #stats progress{margin-bottom:8px}
 
 #list{display:grid;gap:4px;margin-top:14px;max-height:47vh;overflow:auto;scrollbar-width:thin}
@@ -15,7 +15,6 @@
 #list button[aria-current=true]{background:var(--soft);color:var(--blue);font-weight:600}
 #list i{font:13px 'Segoe UI',sans-serif;color:#718499}
 #list b{margin-left:auto;color:var(--green)}
-#list em{font-style:normal;color:#946412;font-size:12px}
 @media(max-width:790px){
 .tools{grid-template-columns:1fr 1fr}
 #order{grid-row:2;grid-column:1/-1}

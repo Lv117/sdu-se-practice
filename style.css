@@ -145,9 +145,9 @@ small#save svg{width:14px}
 @media(max-width:355px){small#save svg{display:none}h1{gap:6px}}
 .prompt{margin:0 0 12px}
 
-.feedback details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-.feedback summary{font-weight:600;cursor:pointer;color:var(--blue)}
-.feedback details div{white-space:pre-line;margin-top:6px}
+.feedback details,#source details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.feedback summary,#source summary{font-weight:600;cursor:pointer;color:var(--blue)}
+.feedback details div,#source details div{white-space:pre-line;margin-top:6px}
 .feedback h4{margin:12px 0 3px}
 .backups p{margin:7px 0 15px;color:var(--muted);font-size:13px;line-height:1.7}
 .backups div{display:grid;grid-template-columns:1fr 1fr;gap:10px}

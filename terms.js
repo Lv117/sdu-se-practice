@@ -35,7 +35,7 @@ function render(){
   const card=cards.get(order[pos]);
   $('name').textContent=card.name;
   $('chapter').textContent='第 '+Number(card.chapter.slice(7))+' 章';
-  $('years').textContent=card.years.join('、')+' 年'+(card.name==='基准测试'?' · 回忆存疑':'');
+  $('years').textContent=card.years.join('、')+' 年';
   $('sentence').replaceChildren(...card.parts.map((part,i)=>{
     if(i%2===0)return document.createTextNode(part);
     const span=document.createElement('span');
@@ -47,6 +47,8 @@ function render(){
   $('show').textContent=shown?'隐藏答案':'查看答案';
   $('show').setAttribute('aria-expanded',String(shown));
   $('source').hidden=!shown;
+  $('recall').open=false;
+  $('recall').hidden=!shown||!card.note;
   $('note').textContent=shown?card.note:'';
   $('pos').innerHTML='<b>'+(pos+1)+'</b> / '+order.length;
   $('prev').disabled=pos===0;
@@ -59,7 +61,6 @@ function render(){
   list.replaceChildren(...order.map((name,i)=>{
     const b=document.createElement('button'),n=document.createElement('i');
     n.textContent=String(i+1).padStart(2,'0');b.append(n,name);
-    if(name==='基准测试'){const tag=document.createElement('em');tag.textContent='存疑';b.append(tag)}
     if(seen.includes(name)){const mark=document.createElement('b');mark.textContent='✓';mark.setAttribute('aria-label','已查看');b.append(mark)}
     b.setAttribute('aria-current',String(i===pos));b.onclick=()=>go(i);
     return b;

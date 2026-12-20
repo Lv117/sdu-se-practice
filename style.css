@@ -239,9 +239,11 @@ html{scrollbar-gutter:stable}
  .sections a{padding-block:6.75px 7.25px}
 }
 @media(max-width:790px){
- .bar h1 svg{position:relative;top:.6px}
+ .bar h1{transform:translateY(.3px)}
+ .bar h1 svg{transform:translateY(-.5px)}
 }
 @media(min-width:381px) and (max-width:790px){
+ .bar h1 svg{transform:none}
  .sections{position:relative;top:.5px}
  .sections a{padding-block:6.8px 7.2px}
 }

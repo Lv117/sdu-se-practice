@@ -2,6 +2,8 @@
 const $=id=>document.getElementById(id);
 const storage='sdu.se.terms.v1';
 const cards=new Map(TERMS.map(t=>[t.name,t]));
+// Keep the original name as the key for saved rounds, favorites and topic lookup.
+const displayName=name=>name==='非功能需求（质量需求）'?'非功能性需求':name;
 let state={year:'',random:false,rounds:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(storage)))}catch{}
 let round,shown=false;
@@ -69,7 +71,7 @@ function render(){
     save();
     return;
   }
-  $('name').textContent=card.name;
+  $('name').textContent=displayName(card.name);
   $('chapter').textContent='第 '+Number(card.chapter.slice(7))+' 章';
   $('years').textContent=card.years.join('、')+' 年';
   $('sentence').replaceChildren(...card.parts.map((part,i)=>{
@@ -77,7 +79,7 @@ function render(){
     const span=document.createElement('span');
     span.style.minWidth=Math.max(2.8,Math.min(part.length+.45,8))+'em';
     if(shown){span.textContent=part;span.className='answer'}
-    else{span.setAttribute('role','img');span.setAttribute('aria-label','空格 '+((i+1)/2))}
+    else{span.dataset.blank=part;span.setAttribute('role','img');span.setAttribute('aria-label','空格 '+((i+1)/2))}
     return span;
   }));
   $('show').textContent=shown?'隐藏答案':'查看答案';
@@ -92,7 +94,7 @@ function render(){
   $('next').disabled=$('nextLabel').textContent==='最后一词';
   list.replaceChildren(...order.map((name,i)=>{
     const b=document.createElement('button'),n=document.createElement('i');
-    n.textContent=String(i+1).padStart(2,'0');b.append(n,name);
+    n.textContent=String(i+1).padStart(2,'0');b.append(n,displayName(name));
     if(seen.includes(name)){const mark=document.createElement('b');mark.textContent='✓';mark.setAttribute('aria-label','已查看');b.append(mark)}
     b.setAttribute('aria-current',String(i===pos));b.onclick=()=>go(i);
     return b;

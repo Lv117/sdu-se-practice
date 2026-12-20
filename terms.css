@@ -4,7 +4,7 @@
 
 #sentence{font-size:19px;line-height:2.45;min-height:140px;overflow-wrap:anywhere}
 #sentence span{display:inline-block;vertical-align:baseline;text-align:center;margin:0 .14em;line-height:1.6;border-bottom:2px solid #81a5ef;color:var(--blue);font-weight:600}
-#sentence span:empty:before{content:'\00a0'}
+#sentence span:empty::before{content:attr(data-blank);visibility:hidden}
 #sentence .answer{background:#edf4ff;border-radius:5px 5px 0 0}
 #show{margin:24px auto 4px;min-width:170px}
 #source{text-align:center}

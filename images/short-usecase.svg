@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="272" viewBox="0 0 490 272">
+  <title>商城用例图纠错练习，原图缺失，关系为补绘</title>
+  <g stroke="#546b8f" stroke-width="2" fill="white">
+    <rect x="3" y="3" width="484" height="266" fill="#f6f8fc"/>
+    <circle cx="62" cy="98" r="13"/>
+    <path fill="none" d="M62 111V144M37 122H87M44 171L62 144L80 171M88 117L168 65M94 142L152 204"/>
+    <ellipse cx="245" cy="59" rx="77" ry="30"/>
+    <ellipse cx="245" cy="213" rx="94" ry="30"/>
+    <ellipse cx="395" cy="155" rx="77" ry="30"/>
+    <path d="M352 130L284 85" stroke-dasharray="6 4"/>
+    <path d="M290 99L284 85L300 85" fill="none"/>
+  </g>
+  <g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="20" fill="#192842">
+    <text x="45" y="33" font-weight="bold">商城</text>
+    <text x="62" y="199">顾客</text><text x="245" y="66">提交订单</text>
+    <text x="245" y="220">写入数据库</text><text x="395" y="162">核对库存</text>
+    <text x="396" y="102">«include»</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="202" viewBox="0 0 568 202">
+  <title>类图判断练习，原图缺失，关系为补绘</title>
+  <rect width="568" height="202" rx="12" fill="#f6f8fc"/>
+  <g stroke="#546b8f" stroke-width="2" fill="white">
+    <path d="M284 20V182" stroke="#dfe6f1"/>
+    <path d="M80 144V122H204V144M142 122V101 M364 144V122H488V144M426 122V101" fill="none"/>
+    <path d="M142 83L131 102H153Z M426 83L415 102H437Z"/>
+    <path d="M88 43H196V83H88Z M26 144H134V184H26Z M150 144H258V184H150Z
+             M372 43H480V83H372Z M310 144H418V184H310Z M434 144H542V184H434Z"/>
+  </g>
+  <g text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#192842">
+    <text x="142" y="30" font-size="20">（1）</text><text x="426" y="30" font-size="20">（2）</text>
+    <text x="142" y="71">飞机</text><text x="80" y="172">机翼</text><text x="204" y="172">机身</text>
+    <text x="426" y="71">员工</text><text x="364" y="172">经理</text><text x="488" y="172">普通员工</text>
+  </g>
+</svg>

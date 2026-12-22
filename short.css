@@ -1,0 +1,53 @@
+/* Keep the term card shell. Let paragraphs and diagrams use the full column. */
+#question{overflow-anchor:none}
+#name{display:block;white-space:pre-line;line-height:1.7;overflow-wrap:anywhere;scroll-margin-top:24px}
+#years span{display:inline-block;white-space:nowrap}
+#material p{font-size:17px;line-height:1.8}
+#material b{color:var(--blue);font-size:.88em;margin-right:.7em}
+#material summary{color:var(--blue);cursor:pointer;font-size:14px}
+#material details{margin-top:14px}
+#material table{width:100%;margin-top:12px;border-collapse:collapse;font-size:15px}
+#material th,#material td{border:1px solid var(--line);padding:8px 12px;white-space:pre-line;text-align:left}
+#material th{background:var(--soft);width:7.5em;font-weight:600}
+#material small{text-align:center;font-size:13px}
+#answer{margin-top:20px;border-top:1px solid var(--line);padding-top:20px;scroll-margin-top:28px;
+  font-size:18px;line-height:1.95;overflow-wrap:anywhere}
+#answer h3{margin:18px 0 4px;font-size:1em;font-weight:650;line-height:1.75}
+#answer p+p{margin-top:9px}
+#answer strong{color:var(--blue);font-weight:600;background:var(--soft);border-radius:4px;
+  padding:.07em .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#answer h3 strong{background:none;padding:0}
+#answer .keep{white-space:nowrap}
+#answer p,#name{text-wrap:pretty}
+#answer .supplement{margin-top:18px;padding:14px 18px;border-radius:10px;background:#f6f8fc}
+#answer .supplement h3{margin-top:0;color:var(--blue);font-size:.89em}
+#answer>:first-child{margin-top:0}
+#question .picture{max-width:100%;margin:16px auto}
+#question .picture img{max-width:100%;height:auto}
+#source{margin-top:22px;text-align:left}
+#references{padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+#references p+p{margin-top:4px}
+#references .chapter-title{font-weight:600;color:#445979}
+#references .location{display:flex;gap:12px}
+#references .location b{white-space:nowrap}
+#references .variation{margin-top:10px;color:#86591b}
+#list button{line-height:1.55;overflow-wrap:anywhere}
+#list i,#list b{flex:none}
+#list button[aria-current=true]{background:var(--soft)}
+@media(min-width:791px) and (min-height:680px){
+  aside{position:sticky;top:16px}
+}
+@media(max-width:790px){
+  #material p,#answer{font-size:17px}
+  #answer{line-height:1.9;margin-top:16px;padding-top:16px}
+  #answer .supplement{padding:12px}
+  #references{font-size:13px}
+  #material table{font-size:14px}
+  #material th,#material td{padding:6px 8px}
+  #material th{width:6.4em}
+}
+@media(max-width:600px){
+  #name{margin-block:16px}
+  #question .meta{row-gap:4px}
+  #zoom img{min-width:540px}
+}

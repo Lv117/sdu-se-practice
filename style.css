@@ -327,3 +327,18 @@ html{scrollbar-gutter:stable}
  .tools #order button,.tools #syncButton,.tools #syncButton+#reset{font-size:12px}
  .tools #reset svg{display:none}
 }
+/* Keep the three section links together, retaining the existing footer and star alignment. */
+.bar nav button{white-space:nowrap}
+@media(min-width:791px) and (max-width:900px){
+ .sections a{padding-inline:11px}
+ .bar{gap:16px}
+}
+@media(min-width:381px) and (max-width:430px){
+ .sections a{padding-inline:9px}
+ .bar h1{font-size:18px;gap:7px}
+}
+@media(max-width:355px){
+ .sections a{padding-inline:6px}
+ .bar h1{font-size:15px;gap:4px}
+ .bar h1 svg{width:24px;height:24px}
+}

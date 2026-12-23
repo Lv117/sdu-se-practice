@@ -154,16 +154,18 @@ small#save svg{width:14px}
 .prompt{margin:0 0 12px}
 
 .feedback details,#source details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-/* Keep disclosure glyphs on the heading baseline and reserve the same width in both states. */
+/* Draw the disclosure arrows without relying on symbol or emoji fonts. */
 #question summary{list-style:none}
 #question summary::-webkit-details-marker{display:none}
 #question summary::before{
- content:"▶︎";content:"▶︎" / "";
- display:inline-block;width:.8em;margin-right:.38em;text-align:center;
- font:400 .85em/1 "Segoe UI Symbol",sans-serif;
- transform:translateY(-.08em)
+ content:"";display:inline-block;font-size:.85em;
+ width:.8em;height:.8em;margin-right:.38em;background:currentColor;
+ clip-path:polygon(5% 0,95% 50%,5% 100%);
+ transform:translate(.04em,-.01em)
 }
-#question details[open]>summary::before{content:"▼";content:"▼" / "";transform:translateY(-.055em)}
+#question details[open]>summary::before{
+ clip-path:polygon(0 5%,100% 5%,50% 95%)
+}
 .feedback summary,#source summary{font-weight:600;cursor:pointer;color:var(--blue)}
 .feedback details div,#source details div{white-space:pre-line;margin-top:6px}
 .feedback h4{margin:12px 0 3px}

@@ -16,7 +16,7 @@ let state={year:'',random:false,rounds:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(storage)))}catch{}
 let round,shown=false;
 for(let y=2018;y<=2025;y++)$('year').add(new Option(y+' 年',y));
-if(isShort)$('year').add(new Option('2026 模拟','2026'));
+$('year').add(new Option('2026 模拟','2026'));
 function save(){
   try{localStorage.setItem(storage,JSON.stringify(state));window.dispatchEvent(new Event('quiz-saved'));$('saved').textContent='已保存到本机'}
   catch{$('saved').textContent='浏览器未允许保存本地进度'}
@@ -112,7 +112,8 @@ function render(){
 function renderTerm(card){
   $('name').textContent=displayName(card.name);
   $('chapter').textContent='第 '+Number(card.chapter.slice(7))+' 章';
-  $('years').textContent=card.years.join('、')+' 年';
+  const past=card.years.filter(y=>y!==2026);
+  $('years').textContent=[past.length?past.join('、')+' 年':'',card.years.includes(2026)?'2026 模拟':''].filter(Boolean).join('、');
   $('sentence').replaceChildren(...card.parts.map((part,i)=>{
     if(i%2===0)return document.createTextNode(part);
     const span=document.createElement('span');

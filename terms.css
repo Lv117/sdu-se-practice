@@ -6,6 +6,10 @@
 #sentence span{display:inline-block;vertical-align:baseline;text-align:center;margin:0 .14em;line-height:1.6;border-bottom:2px solid #81a5ef;color:var(--blue);font-weight:600}
 #sentence span:empty::before{content:attr(data-blank);visibility:hidden}
 #sentence .answer{background:#edf4ff;border-radius:5px 5px 0 0}
+#termSupplement{margin-top:18px;padding:14px 18px;border-radius:10px;background:#f6f8fc;font-size:19px;line-height:1.9}
+#termSupplement h3{margin:0 0 4px;color:var(--blue);font-size:.89em;line-height:1.75}
+#termSupplement p{margin:0}
+@media(max-width:790px){#termSupplement{padding:12px;font-size:17px}}
 #show{margin:24px auto 4px;min-width:170px}
 #source{text-align:center}
 #recall{text-align:left;line-height:1.75;overflow-wrap:anywhere}

@@ -114,6 +114,9 @@ function renderTerm(card){
   $('chapter').textContent='第 '+Number(card.chapter.slice(7))+' 章';
   const past=card.years.filter(y=>y!==2026);
   $('years').textContent=[past.length?past.join('、')+' 年':'',card.years.includes(2026)?'2026 模拟':''].filter(Boolean).join('、');
+  const supplement=$('termSupplement');
+  supplement.hidden=!shown||!card.supplement;
+  supplement.querySelector('p').textContent=supplement.hidden?'':card.supplement;
   $('sentence').replaceChildren(...card.parts.map((part,i)=>{
     if(i%2===0)return document.createTextNode(part);
     const span=document.createElement('span');

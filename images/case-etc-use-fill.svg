@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="864" viewBox="0 0 710 432" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>ETC 用例填空图（按回忆版手绘图重绘）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="100" y="14" width="510" height="402" rx="5" fill="#fff" stroke="#89a2c3" stroke-width="2"/>
+<text x="355" y="45" text-anchor="middle" font-size="20" fill="#203959" font-weight="600">ETC 系统</text>
+<circle cx="46" cy="152" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M46 162v28m-22 -16h44M29 211l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="46" y="239" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">A1</text>
+<circle cx="46" cy="305" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M46 315v28m-22 -16h44M29 364l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="46" y="392" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">A2</text>
+<circle cx="664" cy="152" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M664 162v28m-22 -16h44M647 211l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="664" y="239" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">A3</text>
+<circle cx="664" cy="305" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M664 315v28m-22 -16h44M647 364l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="664" y="392" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">A4</text>
+<path d="M68 174H196M68 327H196M68 174L210 310M68 327L210 191M340 174H642M642 174L553 305M642 327H574" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<path d="M206 108L252 146" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(252 146) rotate(39.560)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M354 108L284 146" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(284 146) rotate(151.504)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="169" y="142.95" text-anchor="middle" font-size="17" fill="#203959">«extend»</text>
+<text x="375" y="142.95" text-anchor="middle" font-size="17" fill="#203959">«extend»</text>
+<ellipse cx="198" cy="82" rx="68" ry="26" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="198" y="89" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U1</text>
+<ellipse cx="367" cy="82" rx="68" ry="26" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="367" y="89" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U2</text>
+<ellipse cx="268" cy="174" rx="72" ry="29" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="268" y="181" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U3</text>
+<ellipse cx="268" cy="327" rx="72" ry="29" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="268" y="334" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U5</text>
+<ellipse cx="502" cy="327" rx="72" ry="29" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="502" y="334" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U4</text>
+</svg>

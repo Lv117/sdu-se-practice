@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1368" height="284" viewBox="0 0 684 142" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>医院系统类图（补充练习）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="12" y="18" width="142" height="106" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="12" y="18" width="142" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="83" y="46.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">病人</text>
+<text x="25" y="85.3" text-anchor="start" font-size="18" fill="#203959">病人编号</text>
+<text x="25" y="111.3" text-anchor="start" font-size="18" fill="#203959">姓名</text>
+<rect x="263" y="18" width="174" height="106" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="263" y="18" width="174" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="350" y="46.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">C1</text>
+<text x="276" y="85.3" text-anchor="start" font-size="18" fill="#203959">就诊日期</text>
+<text x="276" y="111.3" text-anchor="start" font-size="18" fill="#203959">诊断结论</text>
+<rect x="517" y="18" width="155" height="106" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="517" y="18" width="155" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="594.5" y="46.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">C2</text>
+<text x="530" y="85.3" text-anchor="start" font-size="18" fill="#203959">金额</text>
+<text x="530" y="111.3" text-anchor="start" font-size="18" fill="#203959">支付状态</text>
+<path d="M154 75H263M437 75H517" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="171" y="62.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">?</text>
+<text x="234" y="62.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">?</text>
+</svg>

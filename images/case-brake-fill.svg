@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1384" height="690" viewBox="0 0 692 345" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>刹车行为类图（按回忆版代码补绘）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="24" y="30" width="225" height="118" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="24" y="30" width="225" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="136.5" y="58.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">Car</text>
+<text x="37" y="97.3" text-anchor="start" font-size="18" fill="#203959">+ wheel : （2）</text>
+<path d="M24 110h225" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="37" y="135.3" text-anchor="start" font-size="18" fill="#203959">+ brake() : void</text>
+<rect x="360" y="30" width="302" height="118" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="360" y="30" width="302" height="80" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="511" y="59.3" text-anchor="middle" font-size="18" fill="#203959">«interface»</text>
+<text x="511" y="93.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">BrakeBehavior</text>
+<text x="376" y="135.3" text-anchor="start" font-size="18" fill="#203959">+ （1）</text>
+<path d="M249 87H360" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="305" y="74.95" text-anchor="middle" font-size="17" fill="#203959">wheel</text>
+<rect x="24" y="245" width="225" height="80" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="24" y="245" width="225" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="136.5" y="273.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">LongCar</text>
+<path d="M24 287h225" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="37" y="312.3" text-anchor="start" font-size="18" fill="#203959">+ LongCar(behavior)</text>
+<path d="M136 245L136 148" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(136 148) rotate(-90.000)">
+<path d="M-18 -10L0 0 -18 10Z" fill="#fff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<rect x="285" y="245" width="176" height="80" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="285" y="245" width="176" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="373" y="273.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">LongWheel</text>
+<path d="M285 287h176" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="298" y="312.3" text-anchor="start" font-size="18" fill="#203959">+ stop() : void</text>
+<rect x="492" y="245" width="176" height="80" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="492" y="245" width="176" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="580" y="273.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">ShortWheel</text>
+<path d="M492 287h176" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="505" y="312.3" text-anchor="start" font-size="18" fill="#203959">+ stop() : void</text>
+<path d="M373 245V201H580V245" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M485 201L485 148" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(485 148) rotate(-90.000)">
+<path d="M-18 -10L0 0 -18 10Z" fill="#fff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="137" y="17.6" text-anchor="middle" font-size="16" fill="#203959">«abstract»</text>
+</svg>

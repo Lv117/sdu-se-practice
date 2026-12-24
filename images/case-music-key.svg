@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1244" height="940" viewBox="0 0 622 470" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>音乐实体类图（补充解答）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="218" y="14" width="186" height="42" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="218" y="14" width="186" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="311" y="42.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">A 艺术家</text>
+<rect x="50" y="140" width="162" height="42" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="50" y="140" width="162" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="131" y="168.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">B 乐队</text>
+<rect x="410" y="140" width="162" height="42" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="410" y="140" width="162" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="491" y="168.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">C 歌手</text>
+<path d="M131 140V100H491V140" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<path d="M311 100L311 56" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(311 56) rotate(-90.000)">
+<path d="M-18 -10L0 0 -18 10Z" fill="#fff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M212 161H410" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(212 161) rotate(0)">
+<path d="M0 0L13 -7 26 0 13 7Z" fill="#fff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<rect x="50" y="263" width="162" height="42" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="50" y="263" width="162" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="131" y="291.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">D 唱片</text>
+<rect x="410" y="244" width="162" height="80" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="410" y="244" width="162" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="491" y="272.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">E 音轨</text>
+<text x="423" y="311.3" text-anchor="start" font-size="18" fill="#203959">曲序号</text>
+<rect x="410" y="413" width="162" height="42" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="410" y="413" width="162" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="491" y="441.35" text-anchor="middle" font-size="21" fill="#203959" font-weight="600">F 歌曲</text>
+<path d="M212 284H410" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(212 284) rotate(0)">
+<path d="M0 0L13 -7 26 0 13 7Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="251" y="273.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">1</text>
+<text x="379" y="273.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">1..*</text>
+<path d="M491 324V413" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="459" y="349.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">0..*</text>
+<text x="472" y="402.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">1</text>
+<text x="529" y="375.3" text-anchor="middle" font-size="18" fill="#203959">记录</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1478" height="1038" viewBox="0 0 739 519" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>图 3-2　购物订单类图（按回忆版重绘）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="10" y="12" width="155" height="222" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="10" y="12" width="155" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="87.5" y="40" text-anchor="middle" font-size="20" fill="#203959" font-weight="600">C1</text>
+<text x="23" y="78.95" text-anchor="start" font-size="17" fill="#203959">name</text>
+<text x="23" y="104.95" text-anchor="start" font-size="17" fill="#203959">address</text>
+<path d="M10 118h155" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="23" y="142.95" text-anchor="start" font-size="17" fill="#203959">getName()</text>
+<text x="23" y="168.95" text-anchor="start" font-size="17" fill="#203959">setName()</text>
+<text x="23" y="194.95" text-anchor="start" font-size="17" fill="#203959">getAddress()</text>
+<text x="23" y="220.95" text-anchor="start" font-size="17" fill="#203959">setAddress()</text>
+<rect x="264" y="12" width="172" height="132" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="264" y="12" width="172" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="350" y="38.95" text-anchor="middle" font-size="17" fill="#203959" font-weight="600">C2</text>
+<text x="277" y="79.3" text-anchor="start" font-size="18" fill="#315bd4">________</text>
+<text x="277" y="105.3" text-anchor="start" font-size="18" fill="#315bd4">________</text>
+<text x="277" y="131.3" text-anchor="start" font-size="18" fill="#315bd4">________</text>
+<rect x="553" y="12" width="174" height="222" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="553" y="12" width="174" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="640" y="40" text-anchor="middle" font-size="20" fill="#203959" font-weight="600">C3</text>
+<text x="566" y="78.95" text-anchor="start" font-size="17" fill="#203959">name</text>
+<text x="566" y="104.95" text-anchor="start" font-size="17" fill="#315bd4">________</text>
+<text x="566" y="130.95" text-anchor="start" font-size="17" fill="#315bd4">________</text>
+<text x="566" y="156.95" text-anchor="start" font-size="17" fill="#315bd4">________</text>
+<path d="M553 170h174" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="566" y="194.95" text-anchor="start" font-size="17" fill="#203959">getName()</text>
+<text x="566" y="220.95" text-anchor="start" font-size="17" fill="#203959">setName()</text>
+<path d="M165 100L264 100" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(264 100) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M436 100H553" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(436 100) rotate(0)">
+<path d="M0 0L13 -7 26 0 13 7Z" fill="#fff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="185" y="83.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">(1)</text>
+<text x="238" y="83.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">(2)</text>
+<text x="462" y="83.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">(3)</text>
+<text x="527" y="83.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">(4)</text>
+<rect x="68" y="282" width="244" height="222" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="68" y="282" width="244" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="190" y="309.65" text-anchor="middle" font-size="19" fill="#203959" font-weight="600">Delivery Time Window</text>
+<text x="81" y="348.95" text-anchor="start" font-size="17" fill="#203959">start Time</text>
+<text x="81" y="374.95" text-anchor="start" font-size="17" fill="#203959">end Time</text>
+<path d="M68 388h244" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="81" y="412.95" text-anchor="start" font-size="17" fill="#203959">getStartTime()</text>
+<text x="81" y="438.95" text-anchor="start" font-size="17" fill="#203959">setStartTime()</text>
+<text x="81" y="464.95" text-anchor="start" font-size="17" fill="#203959">getEndTime()</text>
+<text x="81" y="490.95" text-anchor="start" font-size="17" fill="#203959">setEndTime()</text>
+<rect x="393" y="282" width="283" height="144" rx="0" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<rect x="393" y="282" width="283" height="42" rx="0" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="534.5" y="309.65" text-anchor="middle" font-size="19" fill="#203959" font-weight="600">Order Product Quantity</text>
+<text x="406" y="348.95" text-anchor="start" font-size="17" fill="#203959">quantity</text>
+<path d="M393 362h283" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="406" y="386.95" text-anchor="start" font-size="17" fill="#203959">getQuantity()</text>
+<text x="406" y="412.95" text-anchor="start" font-size="17" fill="#203959">setQuantity()</text>
+<path d="M320 144V217H219" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<path d="M219 217L219 282" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(219 282) rotate(90.000)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="287" y="176.3" text-anchor="middle" font-size="18" fill="#203959">0..n</text>
+<text x="237" y="268.3" text-anchor="middle" font-size="18" fill="#203959">1</text>
+<path d="M499 100V282" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+</svg>

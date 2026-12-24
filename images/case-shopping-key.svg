@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="996" viewBox="0 0 770 498" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>图 3-1　网上购物平台用例图（填空解答）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="142" y="12" width="473" height="474" rx="5" fill="#fff" stroke="#89a2c3" stroke-width="2"/>
+<text x="378.5" y="43" text-anchor="middle" font-size="20" fill="#203959" font-weight="600">网上购物平台</text>
+<circle cx="71" cy="120" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M71 130v28m-22 -16h44M54 179l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="71" y="206.3" text-anchor="middle" font-size="18" fill="#315bd4" font-weight="600">A1 顾客</text>
+<circle cx="691" cy="229" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M691 239v28m-22 -16h44M674 288l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="691" y="314.95" text-anchor="middle" font-size="17" fill="#315bd4" font-weight="600">A2 订单处理人员</text>
+<circle cx="71" cy="346" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M71 356v28m-22 -16h44M54 405l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="71" y="432.3" text-anchor="middle" font-size="18" fill="#315bd4" font-weight="600">A3 派送人员</text>
+<path d="M93 142L198.6 106.15" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(198.6 106.15) rotate(-18.752)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M93 142L264.81 153.45" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(264.81 153.45) rotate(3.813)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M93 142L291.49 212.83" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(291.49 212.83) rotate(19.639)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M93 368L304.27 256.15" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(304.27 256.15) rotate(-27.898)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M93 368L277.28 328.98" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(277.28 328.98) rotate(-11.955)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M93 368L223.03 398.64" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(223.03 398.64) rotate(13.259)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M669 251L411.11 177.09" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(411.11 177.09) rotate(-164.008)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M669 251L431.71 237.69" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(431.71 237.69) rotate(-176.790)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M669 251L420.31 299.81" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(420.31 299.81) rotate(168.896)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M669 251L509.21 387.96" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(509.21 387.96) rotate(139.399)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<ellipse cx="255" cy="87" rx="80" ry="27" fill="#f9fbfe" stroke="#3e6089" stroke-width="2"/>
+<text x="255" y="94" text-anchor="middle" font-size="20" fill="#203959">创建订单</text>
+<ellipse cx="502" cy="87" rx="80" ry="27" fill="#f9fbfe" stroke="#3e6089" stroke-width="2"/>
+<text x="502" y="94" text-anchor="middle" font-size="20" fill="#203959">提交订单</text>
+<path d="M335 87L422 87" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(422 87) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="378" y="72.95" text-anchor="middle" font-size="17" fill="#203959">«include»</text>
+<ellipse cx="348" cy="159" rx="85" ry="27" fill="#f9fbfe" stroke="#3e6089" stroke-width="2"/>
+<text x="348" y="166" text-anchor="middle" font-size="20" fill="#203959">收货确认</text>
+<ellipse cx="348" cy="233" rx="85" ry="27" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="348" y="240" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U1 签收</text>
+<ellipse cx="348" cy="314" rx="85" ry="27" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="348" y="321" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U2 派单</text>
+<ellipse cx="284" cy="413" rx="72" ry="27" fill="#f9fbfe" stroke="#3e6089" stroke-width="2"/>
+<text x="284" y="420" text-anchor="middle" font-size="20" fill="#203959">送货</text>
+<ellipse cx="480" cy="413" rx="78" ry="27" fill="#f9fbfe" stroke="#3e6089" stroke-width="2"/>
+<text x="480" y="420" text-anchor="middle" font-size="20" fill="#203959">处理订单</text>
+</svg>

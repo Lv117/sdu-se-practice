@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1348" height="668" viewBox="0 0 674 334" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>出版物结算用例图（补充解答）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="130" y="12" width="528" height="306" rx="5" fill="#fff" stroke="#89a2c3" stroke-width="2"/>
+<text x="394" y="43" text-anchor="middle" font-size="20" fill="#203959" font-weight="600">出版物系统</text>
+<circle cx="62" cy="83" r="10" fill="white" stroke="#3e6089" stroke-width="2.4"/>
+<path d="M62 93v28m-22 -16h44M45 142l17 -21 17 21" fill="none" stroke="#3e6089" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="62" y="170" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">顾客</text>
+<path d="M84 105H301" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="394" cy="105" rx="93" ry="30" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="394" y="112" text-anchor="middle" font-size="20" fill="#315bd4" font-weight="600">U1 提交订单</text>
+<path d="M274 230L360 134" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(360 134) rotate(-48.145)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M514 230L428 134" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(428 134) rotate(-131.855)">
+<path d="M-12 -6L0 0 -12 6" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="263" y="183.65" text-anchor="middle" font-size="19" fill="#203959">«extend»</text>
+<text x="528" y="183.65" text-anchor="middle" font-size="19" fill="#203959">«extend»</text>
+<ellipse cx="270" cy="263" rx="119" ry="33" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="270" y="269.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">U2 添加新收货地址</text>
+<ellipse cx="518" cy="263" rx="119" ry="33" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="518" y="269.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">U3 添加新支付方式</text>
+</svg>

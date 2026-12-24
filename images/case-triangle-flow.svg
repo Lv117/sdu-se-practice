@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1116" viewBox="0 0 500 558" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>三角形判定流程图（按试题原图重绘）</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M128 14l114 48 -114 48 -114 -48Z" fill="#edf4ff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="128" y="57.65" text-anchor="middle" font-size="19" fill="#203959" font-weight="600">a &lt; 0 或 b &lt; 0</text>
+<text x="128" y="80.65" text-anchor="middle" font-size="19" fill="#203959" font-weight="600">或 c &lt; 0</text>
+<path d="M128 110L128 135" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(128 135) rotate(90.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="151" y="127.95" text-anchor="middle" font-size="17" fill="#203959">否</text>
+<path d="M242 62H308" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="271" y="52.95" text-anchor="middle" font-size="17" fill="#315bd4">是</text>
+<path d="M128 135l114 48 -114 48 -114 -48Z" fill="#edf4ff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="128" y="189.65" text-anchor="middle" font-size="19" fill="#203959" font-weight="600">a + b ≤ c</text>
+<path d="M128 231L128 256" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(128 256) rotate(90.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="151" y="248.95" text-anchor="middle" font-size="17" fill="#203959">否</text>
+<path d="M242 183H308" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="271" y="173.95" text-anchor="middle" font-size="17" fill="#315bd4">是</text>
+<path d="M128 256l114 48 -114 48 -114 -48Z" fill="#edf4ff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="128" y="310.65" text-anchor="middle" font-size="19" fill="#203959" font-weight="600">a + c ≤ b</text>
+<path d="M128 352L128 377" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(128 377) rotate(90.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="151" y="369.95" text-anchor="middle" font-size="17" fill="#203959">否</text>
+<path d="M242 304H308" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="271" y="294.95" text-anchor="middle" font-size="17" fill="#315bd4">是</text>
+<path d="M128 377l114 48 -114 48 -114 -48Z" fill="#edf4ff" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="128" y="431.65" text-anchor="middle" font-size="19" fill="#203959" font-weight="600">c + b ≤ a</text>
+<path d="M128 473L128 498" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(128 498) rotate(90.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="151" y="490.95" text-anchor="middle" font-size="17" fill="#203959">否</text>
+<path d="M242 425H308" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<text x="271" y="415.95" text-anchor="middle" font-size="17" fill="#315bd4">是</text>
+<path d="M308 425L308 62" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(308 62) rotate(-90.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M308 62L348 62" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(348 62) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<rect x="348" y="39" width="134" height="46" rx="6" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<text x="415" y="68.65" text-anchor="middle" font-size="19" fill="#203959">返回 false</text>
+<rect x="60" y="498" width="136" height="46" rx="6" fill="#fff" stroke="#3e6089" stroke-width="2"/>
+<text x="128" y="527.65" text-anchor="middle" font-size="19" fill="#203959">返回 true</text>
+</svg>

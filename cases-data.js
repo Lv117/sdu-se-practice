@@ -345,7 +345,13 @@ const CASE_BANK = {
       "question": "某个游戏开发商想了解刹车场景。在横线上填写 Java 代码。",
       "material": [
         {
-          "context": "保留回忆版代码。原文件未附所指类图。除五个空外，再找出接口实现处的语法问题。"
+          "context": "原文件未附类图，下图根据回忆版代码补绘。除五个空外，再找出接口实现处的语法问题。"
+        },
+        {
+          "image": "images/case-brake-fill.svg",
+          "alt": "刹车行为类图（按回忆版代码补绘）",
+          "width": 1384,
+          "height": 690
         },
         {
           "code": "interface BrakeBehavior{\n    public ________(1)________;\n}\nclass LongWheel extends BrakeBehavior{\n    public void stop(){\n        System.out.println(\"长轮胎刹车\");\n    }\n}\nclass ShortWheel extends BrakeBehavior{\n    public void stop(){\n        System.out.println(\"短轮胎刹车\");\n    }\n}\nabstract class Car{\n    public ________(2)_______ wheel;\n    public void brake(){________(3)________};\n}\nclass LongCar extends Car{\n    public LongCar(BrakeBehavior behavior){\n        ________(4)_______;\n    }\n}\npublic class test{\n    public static void main(String[] args){\n        ShortWheel wheel  = new ShortWheel();\n        LongCar car = new LongCar(wheel);\n        car.________(5)_______;\n    }\n}"
@@ -426,10 +432,10 @@ const CASE_BANK = {
         "（1）黑盒测试法，等价分类法给出测试用例。",
         "（2）路径覆盖，根据下面程序结构图，给出测试用例。",
         {
-          "image": "images/case-triangle.png",
-          "alt": "三角形判定流程图，按箭头依次检查四个判定",
-          "width": 368,
-          "height": 562
+          "image": "images/case-triangle-flow.svg",
+          "alt": "三角形判定流程图（按试题原图重绘）",
+          "width": 1000,
+          "height": 1116
         },
         "作答时按判定结点自上而下记录分支。输入（　，　，　）　路径 __________　返回值 ______"
       ],
@@ -502,7 +508,7 @@ const CASE_BANK = {
         },
         {
           "image": "images/case-triangle.png",
-          "alt": "三角形判定流程图，按箭头依次检查四个判定",
+          "alt": "路径核对用的试题原图（Y 为真，N 为假）",
           "width": 368,
           "height": 562
         },
@@ -623,11 +629,23 @@ const CASE_BANK = {
         {
           "label": "补充练习图的文字条件",
           "text": "A 是 B 与 C 的父类，B 可由多名 C 组成，成员可离开。D 由一条或多条 E 组成，E 有曲序号且从属于一张 D。F 是可以反复录制的作品，每条 E 记录一首 F。请补出 E 与 F 的关系。"
+        },
+        {
+          "image": "images/case-music-fill.svg",
+          "alt": "音乐实体类图（补充练习）",
+          "width": 1244,
+          "height": 940
         }
       ],
       "answer": [
         {
           "context": "原图及 A～F 位置缺失。以下按“艺术家可为歌手或乐队，唱片收录音轨，音轨记录歌曲的一次演唱”示范。"
+        },
+        {
+          "image": "images/case-music-key.svg",
+          "alt": "音乐实体类图（补充解答）",
+          "width": 1244,
+          "height": 940
         },
         {
           "rows": [
@@ -763,34 +781,37 @@ const CASE_BANK = {
           "text": "病人可预约、查询就诊结果。接待员负责挂号和安排就诊，医护人员记录诊断、开处方，办公人员结算并出具账单。"
         },
         {
-          "rows": [
-            [
-              "待填位置",
-              "图中已有线索"
-            ],
-            [
-              "A1、A2",
-              "A1 参与预约；A2 负责安排就诊。"
-            ],
-            [
-              "A3、A4",
-              "A3 开处方；A4 出具账单。"
-            ],
-            [
-              "U1、U2",
-              "U1 由接待员办理并生成挂号单；U2 由医护人员填写诊断结论。"
-            ],
-            [
-              "C1、C2",
-              "C1 保存就诊日期、诊断结论；C2 保存金额与支付状态。"
-            ]
-          ]
+          "image": "images/case-hospital-use-fill.svg",
+          "alt": "医院系统用例图（补充练习）",
+          "width": 1448,
+          "height": 770
+        },
+        {
+          "context": "U1 由接待员办理并生成挂号单，U2 由医护人员填写诊断结论。"
+        },
+        {
+          "image": "images/case-hospital-class-fill.svg",
+          "alt": "医院系统类图（补充练习）",
+          "width": 1368,
+          "height": 284
         },
         "填写 A1～A4、U1～U2、C1～C2，并标出病人与 C1 的多重性。"
       ],
       "answer": [
         {
           "context": "保留的角色有医护人员、接待员、办公人员、病人。原业务流程和空位图缺失。示例按挂号、诊疗、结算三个环节建模。"
+        },
+        {
+          "image": "images/case-hospital-use-key.svg",
+          "alt": "医院系统用例图（补充解答）",
+          "width": 1448,
+          "height": 770
+        },
+        {
+          "image": "images/case-hospital-class-key.svg",
+          "alt": "医院系统类图（补充解答）",
+          "width": 1368,
+          "height": 284
         },
         "① **先找角色**　谁使用、维护系统，谁接收结果，哪些外部系统或设备与它交换信息。",
         "② **再找目标**　从执行者角度说清要完成的业务、需要读写的信息和必须响应的事件。",
@@ -1019,10 +1040,10 @@ const CASE_BANK = {
           "text": "订单处理人员把已配好货的订单转交给派送人员。派送人员将货物送到顾客指定地址，顾客在运货单上签收。签收后的运货单交还订单处理人员。订单处理人员收到签收单后，再与顾客确认。"
         },
         {
-          "image": "images/case-shopping.png",
-          "alt": "图 3-1　网上购物平台用例图",
-          "width": 1030,
-          "height": 786
+          "image": "images/case-shopping-fill.svg",
+          "alt": "图 3-1　网上购物平台用例图（按回忆版重绘）",
+          "width": 1540,
+          "height": 996
         },
         "根据说明，给出 A1～A3 对应的参与者名称和 U1～U2 对应的用例名称。"
       ],
@@ -1031,13 +1052,13 @@ const CASE_BANK = {
           "context": "顾客创建并提交订单。订单处理人员配货、安排派单；派送人员送货，顾客签收。订单处理人员收到签收单后再与顾客确认。"
         },
         {
-          "image": "images/case-shopping.png",
-          "alt": "图 3-1　网上购物平台用例图",
-          "width": 1030,
-          "height": 786
+          "image": "images/case-shopping-key.svg",
+          "alt": "图 3-1　网上购物平台用例图（填空解答）",
+          "width": 1540,
+          "height": 996
         },
         "① **从已知用例反推角色**　A1 创建订单，是顾客。A2 处理订单，是订单处理人员。A3 送货，是派送人员。",
-        "② **从两端角色反推用例**　U1 连接顾客和派送人员，填收货或签收。U2 连接订单处理人员和派送人员，填派单。",
+        "② **根据参与者反推用例**　U1 填收货或签收。顾客向派送人员签收，订单处理人员收回签收单。U2 连接订单处理人员和派送人员，填派单。",
         "③ **核对业务顺序**　U1 是现场签收；上方的“收货确认”由订单处理人员在取得签收单后与顾客完成。"
       ],
       "source": "22软工试题 第 3–5 页  ｜  综合第 1 题共 12 分，图 3-1",
@@ -1085,20 +1106,20 @@ const CASE_BANK = {
           "label": "网上购物平台业务说明"
         },
         {
-          "image": "images/case-orders.png",
-          "alt": "图 3-2　订单类图",
-          "width": 1040,
-          "height": 678
+          "image": "images/case-orders-fill.svg",
+          "alt": "图 3-2　购物订单类图（按回忆版重绘）",
+          "width": 1478,
+          "height": 1038
         },
         "（1）给出 C1～C3 对应的类名，以及（1）～（4）处对应的多重度。类名使用说明中给出的英文词汇。",
         "（2）将类 C2 和 C3 的属性补充完整。备选词取自题干：name、address、volume、delivery date、form of payment、cost price、sale price、cubic volume、quantity。"
       ],
       "answer": [
         {
-          "image": "images/case-orders.png",
-          "alt": "图 3-2　订单类图",
-          "width": 1040,
-          "height": 678
+          "image": "images/case-orders-key.svg",
+          "alt": "图 3-2　购物订单类图（填空解答）",
+          "width": 1478,
+          "height": 1038
         },
         {
           "context": "22 年题例　顾客、订单、商品都是类。顾客姓名归顾客，单价归商品，购买数量取决于哪张订单中的哪件商品，应放在订单与商品的关联类中。"
@@ -1324,10 +1345,10 @@ const CASE_BANK = {
           ]
         },
         {
-          "image": "images/case-etc-use.png",
-          "alt": "ETC 用例图（回忆版手绘图）",
-          "width": 778,
-          "height": 551
+          "image": "images/case-etc-use-fill.svg",
+          "alt": "ETC 用例填空图（按回忆版手绘图重绘）",
+          "width": 1420,
+          "height": 864
         },
         "写出 A1～A4、U1～U5。根据图中两条箭头说明异常情况与正常交易的关系。"
       ],
@@ -1382,10 +1403,10 @@ const CASE_BANK = {
           "label": "ETC 系统业务说明"
         },
         {
-          "image": "images/case-etc-class.png",
-          "alt": "ETC 类图（回忆版手绘图）",
-          "width": 706,
-          "height": 889
+          "image": "images/case-etc-class-fill.svg",
+          "alt": "ETC 类图填空（按回忆版手绘图重绘）",
+          "width": 1344,
+          "height": 866
         },
         "每个高架下有六条车道，每条车道由监控器、检测器、记录器等组成。根据图中已知类、数量和菱形所在的一端，填出 C1～C6。"
       ],
@@ -1639,7 +1660,13 @@ const CASE_BANK = {
         {
           "context": "原题仅记载“序列图填空”。补充场景：客户插卡并输入密码，界面请求会话控制器建立会话，控制器向银行验证身份。验证通过后客户在菜单选择查询，由银行返回余额。"
         },
-        "按时间顺序写出四条生命线、发出的消息和返回值。验证失败时哪些消息不再出现？"
+        {
+          "image": "images/case-atm-sequence-fill.svg",
+          "alt": "ATM 查询余额顺序图（补充练习）",
+          "width": 1460,
+          "height": 1004
+        },
+        "填写四条生命线 L1～L4，按时间顺序写出 M1～M10 所表示的消息或返回值。验证失败时哪些消息不再出现？"
       ],
       "answer": [
         {
@@ -1832,11 +1859,23 @@ const CASE_BANK = {
           "label": "补充练习条件",
           "text": "顾客购买出版物，在结算时可选择已保存的地址和支付方式。若没有可用记录，或顾客希望另选新信息，可在结算中执行新增操作。"
         },
-        "写出基础用例和两个可选用例，标明关系、箭头方向及返回位置。"
+        {
+          "image": "images/case-checkout-fill.svg",
+          "alt": "出版物结算用例图（补充练习）",
+          "width": 1348,
+          "height": 668
+        },
+        "填写 U1～U3。补画两条关系线，标明关系名称和箭头方向，并说明新增操作完成后返回哪里。"
       ],
       "answer": [
         {
           "context": "回忆版只保留业务名与设问，未保留原图。按顾客购买出版物并结算的情境分析。"
+        },
+        {
+          "image": "images/case-checkout-key.svg",
+          "alt": "出版物结算用例图（补充解答）",
+          "width": 1348,
+          "height": 668
         },
         "**包含 «include»**　提取必需的**公共行为**，虚线箭头从使用它的用例指向被包含用例。",
         "**扩展 «extend»**　**特定条件**下才增加的行为，虚线箭头从扩展用例指向基础用例。",
@@ -1881,28 +1920,20 @@ const CASE_BANK = {
           "text": "每位顾客可以保存多个地址和支付方式。每张订单包含一条或多条明细。按以下线索填空。"
         },
         {
-          "rows": [
-            [
-              "类名空位",
-              "已知属性"
-            ],
-            [
-              "C1、C2",
-              "C1 有账号、姓名、联系方式。C2 有收件人、电话和详细地址。"
-            ],
-            [
-              "C3、C4",
-              "C3 有支付类型、标识和有效期。C4 有订单号、下单时间和总额。"
-            ],
-            [
-              "C5、C6",
-              "C5 有书号、书名、单价。C6 有数量和成交价。"
-            ]
-          ]
+          "image": "images/case-publication-fill.svg",
+          "alt": "出版物订单类图（补充练习）",
+          "width": 1444,
+          "height": 1192
         },
         "在哪个类记录一次购买的册数？订单和该类的多重性怎样标注？"
       ],
       "answer": [
+        {
+          "image": "images/case-publication-key.svg",
+          "alt": "出版物订单类图（补充解答）",
+          "width": 1444,
+          "height": 1192
+        },
         {
           "rows": [
             [

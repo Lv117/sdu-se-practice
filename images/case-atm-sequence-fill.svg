@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1004" viewBox="0 0 730 502" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#203959">
+<title>ATM 查询余额顺序图（补充练习）</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="11" y="12" width="132" height="42" rx="4" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="77" y="39.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">L1</text>
+<path d="M77 54V492" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="203" y="12" width="132" height="42" rx="4" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="269" y="39.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">L2</text>
+<path d="M269 54V492" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="395" y="12" width="132" height="42" rx="4" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="461" y="39.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">L3</text>
+<path d="M461 54V492" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="587" y="12" width="132" height="42" rx="4" fill="#edf4ff" stroke="#3e6089" stroke-width="2"/>
+<text x="653" y="39.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">L4</text>
+<path d="M653 54V492" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M77 97L269 97" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(269 97) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="173" y="88.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M1</text>
+<path d="M269 139L461 139" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(461 139) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="365" y="130.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M2</text>
+<path d="M461 181L653 181" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(653 181) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="557" y="172.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M3</text>
+<path d="M653 223L461 223" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(461 223) rotate(180.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="557" y="214.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M4</text>
+<path d="M461 265L269 265" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(269 265) rotate(180.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="365" y="256.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M5</text>
+<path d="M77 307L269 307" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(269 307) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="173" y="298.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M6</text>
+<path d="M269 349L461 349" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(461 349) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="365" y="340.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M7</text>
+<path d="M461 391L653 391" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(653 391) rotate(0.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="557" y="382.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M8</text>
+<path d="M653 433L461 433" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(461 433) rotate(180.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="557" y="424.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M9</text>
+<path d="M461 475L269 475" fill="none" stroke="#3e6089" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(269 475) rotate(180.000)">
+<path d="M-12 -6L0 0 -12 6Z" fill="#3e6089" stroke="#3e6089" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<text x="365" y="466.65" text-anchor="middle" font-size="19" fill="#315bd4" font-weight="600">M10</text>
+</svg>

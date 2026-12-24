@@ -329,18 +329,30 @@ html{scrollbar-gutter:stable}
  .tools #order button,.tools #syncButton,.tools #syncButton+#reset{font-size:12px}
  .tools #reset svg{display:none}
 }
-/* Keep the three section links together, retaining the existing footer and star alignment. */
+/* Fit the four practice links without wrapping the navigation labels. */
 .bar nav button{white-space:nowrap}
-@media(min-width:791px) and (max-width:900px){
+@media(min-width:791px) and (max-width:1120px){
  .sections a{padding-inline:11px}
  .bar{gap:16px}
+ .bar nav{gap:16px}
 }
-@media(min-width:381px) and (max-width:430px){
- .sections a{padding-inline:9px}
- .bar h1{font-size:18px;gap:7px}
+@media(min-width:791px) and (max-width:900px){
+ .sections a{padding-inline:7px;font-size:14px}
+ .bar nav{font-size:14px;gap:12px}
+ .bar h1{font-size:18px;gap:6px}
+ .bar h1 svg{width:30px;height:30px}
+ .bar{gap:12px}
 }
-@media(max-width:355px){
- .sections a{padding-inline:6px}
- .bar h1{font-size:15px;gap:4px}
- .bar h1 svg{width:24px;height:24px}
+@media(min-width:371px) and (max-width:500px){
+ .sections{padding:3px;gap:2px}
+ .sections a{padding-inline:clamp(4px,5vw - 14.6px,10px);font-size:clamp(13px,3.4vw,14px)}
+ .bar h1{font-size:clamp(15px,4vw,18px);gap:5px}
+ .bar h1 svg{width:27px;height:27px}
+}
+@media(max-width:370px){
+ .bar h1{font-size:16px;gap:6px;margin-bottom:9px}
+ .sections{width:100%;justify-content:space-between}
+ .sections a{padding-inline:0;flex:1;text-align:center}
+ .bar #save #saved{display:inline}
+ small#save{display:flex;top:16px}
 }

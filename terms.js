@@ -1,22 +1,22 @@
 'use strict';
 const $=id=>document.getElementById(id);
-// Both recall pages share navigation and rounds. Keys stay local to their bank.
-const isShort=typeof shortPractice!=='undefined';
-const practiceKind=isShort?'short':'terms';
+// Term cards and written questions share the same rounds, with separate progress.
+const written=typeof writtenPractice==='undefined'?null:writtenPractice;
+const practiceKind=written?.kind??'terms';
 const storage='sdu.se.'+practiceKind+'.v1';
-const cards=new Map(isShort?SHORT_QUESTIONS.map(q=>[q.id,q]):TERMS.map(t=>[t.name,t]));
-const unit=isShort?'题':'词';
+const cards=new Map(written?written.questions.map(q=>[q.id,q]):TERMS.map(t=>[t.name,t]));
+const unit=written?'题':'词';
 // Keep the original name as the key for saved rounds, favorites and topic lookup.
 const labels=new Map([
   ['功能需求','功能性需求'],
   ['非功能需求（质量需求）','非功能性需求']
 ]);
-const displayName=name=>isShort?cards.get(name).title:labels.get(name)??name;
+const displayName=name=>written?cards.get(name).title:labels.get(name)??name;
 let state={year:'',random:false,rounds:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(storage)))}catch{}
 let round,shown=false;
 for(let y=2018;y<=2025;y++)$('year').add(new Option(y+' 年',y));
-$('year').add(new Option('2026 模拟','2026'));
+$('year').add(new Option(written?.yearLabel??'2026 模拟','2026'));
 function save(){
   try{localStorage.setItem(storage,JSON.stringify(state));window.dispatchEvent(new Event('quiz-saved'));$('saved').textContent='已保存到本机'}
   catch{$('saved').textContent='浏览器未允许保存本地进度'}
@@ -30,9 +30,9 @@ function load(reset=false){
   const names=[...cards.keys()].filter(id=>{
     if(favorites&&!state.stars[id])return false;
     const t=cards.get(id);
-    return !state.year||(isShort?t.paper[state.year]:t.years.includes(+state.year));
+    return !state.year||(written?t.paper[state.year]:t.years.includes(+state.year));
   });
-  if(isShort&&state.year)names.sort((a,b)=>cards.get(a).paper[state.year]-cards.get(b).paper[state.year]);
+  if(written&&state.year)names.sort((a,b)=>cards.get(a).paper[state.year]-cards.get(b).paper[state.year]);
   const old=reset?null:state.rounds[key];
   const current=old?.order[old.pos];
   const seen=(old?.seen||[]).filter(n=>names.includes(n));
@@ -78,14 +78,14 @@ function render(){
   if(!card){
     list.replaceChildren();
     const filtered=!!state.year;
-    const item=isShort?'简答题':'词条';
+    const item=written?.label??'词条';
     $('empty').querySelector('h2').textContent=(filtered?'当前筛选下没有':'还没有收藏')+item;
     $('empty').querySelector('p').textContent=filtered?'可以调整年份再试。':'点击'+item+'右上角的星标即可收藏。';
     $('clear').textContent=filtered?'清除筛选':'返回题库练习';
     save();
     return;
   }
-  if(isShort)shortPractice.render(card,shown);
+  if(written)written.render(card,shown);
   else renderTerm(card);
   $('show').textContent=shown?'隐藏答案':'查看答案';
   $('show').setAttribute('aria-expanded',String(shown));
@@ -152,7 +152,7 @@ $('show').onclick=()=>{
   const name=round.order[round.pos];
   if(shown&&!round.seen.includes(name))round.seen.push(name);
   render();
-  if(isShort)shortPractice.afterToggle(shown);
+  if(written)written.afterToggle(shown);
 };
 $('year').onchange=e=>{state.year=e.target.value;load()};
 $('topics').onclick=()=>{state.random='topics';load()};

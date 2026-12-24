@@ -1,0 +1,50 @@
+/* Long problem statements and their worked solutions use the short-answer card. */
+#question{container-type:inline-size}
+#material{overflow-wrap:anywhere}
+#material>*+*{margin-top:12px}
+#material .context,#material .shared{background:#f6f8fc;border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.8}
+#material .shared p{margin-top:8px;font-size:16px}
+#material .shared summary,#references summary{cursor:pointer;font-weight:600;color:var(--blue)}
+#answer .answer-title{margin:0 0 12px;color:var(--blue);font-size:.95em}
+#answer .context{color:#475d78;font-size:.93em}
+#answer .keep,#references .keep{white-space:normal}
+#question figure{margin:18px 0}
+#question figure .picture{margin:0 auto}
+#question figure img{object-fit:contain;max-height:520px}
+figcaption{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
+#zoom form{margin-bottom:8px}
+#zoom #fit{color:var(--blue)}
+#zoom img{display:block;max-width:min(1600px,max(940px,90vw))}
+#zoom.fit img{min-width:0;max-width:90vw;max-height:75vh}
+#question pre{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+  margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;line-height:1.65;font-size:15px}
+#question code{font-family:Consolas,"Courier New",monospace}
+#question .case-table{margin:16px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#question .case-table table{width:100%;margin:0;border-spacing:0;border-collapse:separate;font-size:15px;line-height:1.65}
+#question .case-table :is(th,td){width:auto;padding:9px 12px;vertical-align:top;text-align:left;
+  border:none;white-space:pre-line;overflow-wrap:anywhere}
+#question .case-table th{color:#304e80;font-weight:600;background:var(--soft)}
+#question .case-table td{border-top:1px solid var(--line)}
+#question .case-table tr:nth-child(even) td{background:#f9fbfe}
+#question .case-table th:first-child{white-space:nowrap;min-width:5em}
+#references .reading{margin:8px 0 12px;font-size:15px;line-height:1.85;color:#334969}
+#references .reading h3{font-size:15px;margin:12px 0 5px}
+#references .reading strong{color:var(--blue)}
+#references .case-source b{font-weight:600;color:#475d78;margin-right:.75em}
+@media(min-width:791px){.tools #year{width:174px}}
+@media(max-width:790px){#list{max-height:min(52vh,480px)}}
+@container(max-width:470px){
+  #material p{font-size:16px}
+  #question pre{font-size:13px;padding:10px}
+  #question .case-table table{font-size:14px}
+  #question .case-table :is(th,td){padding:8px}
+  /* Keep every value beside its heading, even on a narrow split-screen tablet. */
+  .case-table .wide :is(tbody,tr){display:block}
+  .case-table .wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #question .case-table .wide td{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px;
+    border:0;padding:3px 10px}
+  #question .case-table .wide td::before{content:attr(data-label);color:#475d78;font-weight:600}
+  #question .case-table .wide td:first-child{padding-top:10px}
+  #question .case-table .wide td:last-child{padding-bottom:10px}
+  .case-table .wide tr+tr{border-top:1px solid var(--line)}
+}

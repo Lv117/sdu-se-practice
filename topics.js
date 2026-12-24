@@ -1,7 +1,7 @@
 'use strict';
 // Use stable IDs and term names. Each item has one primary topic, even with multiple lessons.
 const reviewTopics=(()=>{
- const groups=typeof SHORT_TOPICS!=='undefined'?SHORT_TOPICS:[
+ const groups=typeof CASE_BANK!=='undefined'?CASE_BANK.topics:typeof SHORT_TOPICS!=='undefined'?SHORT_TOPICS:[
   ['软件工程基础', ["2019-选择-1", "2026-选择-4", "2026-判断-3", "2026-选择-2", "软件工程", "过程（软件过程）", "重用（复用）", "软件生命周期"]],
   ['瀑布模型', ["2022-判断-5", "2023-选择-1", "2026-选择-1"]],
   ['分阶段开发与螺旋模型', ["2019-判断-2", "2025-选择-5", "2025-填空-9", "原型", "迭代开发", "螺旋模型"]],

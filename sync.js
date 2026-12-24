@@ -2,6 +2,7 @@
 (()=>{
  const quiz=!!document.querySelector('#nav');
  const kind=quiz?'quiz':typeof practiceKind==='undefined'?'terms':practiceKind;
+ const writtenBank=kind==='short'||kind==='cases';
  const key='sdu.se.'+kind+'.v1',auth='sdu.se.sync.token',baseKey=key+'.synced';
  const endpoint='https://api.github.com/repos/Lv117/se-progress/contents/'+kind+'.json';
  const current=()=>quiz?db:state;
@@ -12,7 +13,7 @@
  dlg.id='syncBox';
  dlg.innerHTML=`<h2>刷题进度同步</h2>
  <p id="syncInfo"></p>
- <section><p>使用 Lv117 的私有仓库分别同步选择判断、名词解释和简答题。每台设备连接一次即可。</p>
+ <section><p>使用 Lv117 的私有仓库分别同步选择判断、名词解释、简答题和综合题。每台设备连接一次即可。</p>
  <p>在 GitHub <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=SE-practice&target_name=Lv117&contents=write&expires_in=90">创建精细权限令牌</a>，选择 Only select repositories，仅勾选 <b>se-progress</b>，将 Contents 设为 Read and write。</p>
  <input type="password" autocomplete="off" aria-label="同步令牌" placeholder="粘贴 github_pat_ 开头的令牌">
  <p>令牌会保存在此浏览器，仅用于访问 GitHub。请在个人设备上使用，到期后重新连接。</p></section>
@@ -63,16 +64,16 @@
    const request=async body=>{
      const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000),
        ...(body?{method:'PUT',body:JSON.stringify(body)}:{})});
-     // On first use short.json may not exist yet. Creation without a SHA cannot
+     // On first use a written bank may not have a progress file yet. Creation without a SHA cannot
      // overwrite an existing file. Never recreate a previously synced file.
-     if(!body&&kind==='short'&&!base&&r.status===404)return null;
+     if(!body&&writtenBank&&!base&&r.status===404)return null;
      if(!r.ok)throw Error(String(r.status));
      return r.json();
    };
    try{
      const file=await request();
      if(connecting ? (!dlg.open||token) : token!==t)return;
-     const creating=kind==='short'&&!base&&file===null;
+     const creating=writtenBank&&!base&&file===null;
      const remote=creating?{rounds:{}}:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))));
      if(!dict(remote.rounds)||!creating&&!file.sha||quiz&&!dict(remote.stars))throw Error();
      if(!token&&!creating){localStorage.setItem(auth,t);token=t;input.value=''}
@@ -101,10 +102,10 @@
      status('已同步','上次同步 '+new Date().toLocaleTimeString()+'。联网时自动同步，断开后保留记录。');
      if(!same(current(),base))schedule();
    }catch(e){
-     if(kind==='short'&&e.message==='404')status('待同步','无法访问简答题进度。请检查私有仓库权限和 short.json。本机进度与其他板块的连接均已保留。');
+     if(writtenBank&&e.message==='404')status('待同步','无法访问'+writtenPractice.label+'进度。请检查私有仓库权限和 '+kind+'.json。本机进度与其他板块的连接均已保留。');
      else if(['401','404'].includes(e.message)){token=null;localStorage.removeItem(auth);status('重新连接','请检查令牌有效期和 se-progress 仓库权限。')}
      else if(e.message==='403')status('权限不足','请检查 Contents 读写权限或稍后重试。');
-     else{status('待同步','本机记录已保留，联网后自动重试。');if(e.message==='409'||e.message==='422'&&kind==='short'&&!base)schedule()}
+     else{status('待同步','本机记录已保留，联网后自动重试。');if(e.message==='409'||e.message==='422'&&writtenBank&&!base)schedule()}
    }finally{busy=false;link.disabled=false}
  }
  function schedule(){

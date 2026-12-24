@@ -15,8 +15,10 @@ const displayName=name=>written?cards.get(name).title:labels.get(name)??name;
 let state={year:'',random:false,rounds:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(storage)))}catch{}
 let round,shown=false;
-for(let y=2018;y<=2025;y++)$('year').add(new Option(y+' 年',y));
-$('year').add(new Option(written?.yearLabel??'2026 模拟','2026'));
+for(const year of written?.years??['2018','2019','2020','2021','2022','2023','2024','2025','2026']){
+  const label=year==='2026'?(written?.yearLabel??'2026 模拟'):year+' 年';
+  $('year').add(new Option(label,year));
+}
 function save(){
   try{localStorage.setItem(storage,JSON.stringify(state));window.dispatchEvent(new Event('quiz-saved'));$('saved').textContent='已保存到本机'}
   catch{$('saved').textContent='浏览器未允许保存本地进度'}
@@ -34,8 +36,10 @@ function load(reset=false){
   });
   if(written&&state.year)names.sort((a,b)=>cards.get(a).paper[state.year]-cards.get(b).paper[state.year]);
   const old=reset?null:state.rounds[key];
-  const current=old?.order[old.pos];
   const seen=(old?.seen||[]).filter(n=>names.includes(n));
+  // An untouched round can still have a saved first card from the previous ordering.
+  const untouched=practiceKind==='cases'&&!state.random&&!state.year&&old?.pos===0&&!seen.length;
+  const current=untouched?null:old?.order[old.pos];
   let order=names;
   if(state.random==='topics')reviewTopics.sort(order);
   else if(state.random){

@@ -1,6 +1,14 @@
 'use strict';
 const writtenPractice=(()=>{
   const {el,line,picture,afterToggle}=writtenUI;
+  const yearOf=card=>Object.keys(card.paper)[0];
+  // Keep the source bank and its Word references in their original order.
+  const questions=[...CASE_BANK.questions].sort((a,b)=>{
+    const year=yearOf(a);
+    return yearOf(b)-year||a.paper[year]-b.paper[year];
+  });
+  const years=[...new Set(questions.map(yearOf))];
+
   function table(rows){
     const host=el('div','','case-table'),table=el('table');
     const [labels,...data]=rows;
@@ -72,7 +80,7 @@ const writtenPractice=(()=>{
   function render(card,shown){
     const material=$('material');
     if(material.dataset.id!==card.id){
-      const year=Object.keys(card.paper)[0];
+      const year=yearOf(card);
       $('name').textContent=card.question;
       $('chapter').textContent='第 '+card.chapter+' 章';
       $('years').textContent=year==='2026'?'2026 课堂示例':year+' 年 · 自测 '+card.number;
@@ -84,5 +92,5 @@ const writtenPractice=(()=>{
     $('references').replaceChildren(...(shown?references(card):[]));
   }
 
-  return {kind:'cases',label:'综合题',yearLabel:'2026 课堂示例',questions:CASE_BANK.questions,render,afterToggle};
+  return {kind:'cases',label:'综合题',yearLabel:'2026 课堂示例',questions,years,render,afterToggle};
 })();

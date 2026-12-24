@@ -80,7 +80,7 @@ function answer(c){
   render();
 }
 const options=i=>q.options[i]||q.options[0];
-const picture=(src,alt)=>src?`<button class="picture" data-src="${src}" title="点击放大"><img src="${src}" alt="${alt}"></button>`:'';
+const picture=(src,alt)=>src?`<button class="picture" title="点击放大"><img src="${src}" alt="${alt}"></button>`:'';
 function choiceLabel(key,text,tf){
   // Keep a circled key and its label on the same text baseline.
   if(/^[①-⑳]$/.test(key))return `<span class="numbered-choice">${key}&ensp;${escapeText(text)}</span>`;
@@ -225,7 +225,6 @@ document.addEventListener('click',e=>{
   if(d.choice)answer(d.choice);
   if(d.slot){slot=+d.slot;render()}
   if(d.index)move(+d.index);
-  if(d.src){$('#zoom img').src=d.src;$('#zoom').showModal()}
   switch(b.id){
     case 'clear':if(!db.year&&!db.type)db.mode=0;db.year=db.type='';loadRound();break;
     case 'star':

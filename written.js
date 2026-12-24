@@ -23,13 +23,6 @@ const writtenUI=(()=>{
     if(width&&height){img.width=width;img.height=height}
     button.title='点击放大';
     button.append(img);
-    button.onclick=()=>{
-      const zoom=$('zoom'),large=zoom.querySelector('img');
-      large.src=image;
-      large.alt=alt;
-      zoom.showModal();
-      zoom.querySelector('div').scrollTo(0,0);
-    };
     return button;
   }
 

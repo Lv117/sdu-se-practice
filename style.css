@@ -121,8 +121,12 @@ dialog::backdrop{background:#12213c66}
 dialog p{margin:16px 0 24px;color:var(--muted)}
 dialog form{display:flex;justify-content:flex-end;gap:12px}
 #zoom{width:fit-content;max-width:96vw;padding:10px}
-#zoom div{overflow:auto;max-height:76vh;max-width:90vw}
-#zoom img{min-width:600px}
+#zoom form{margin-bottom:8px}
+#zoom #fit{color:var(--blue)}
+#zoom div{overflow:auto;max-height:min(76vh,100vh - 124px);max-height:min(76dvh,100dvh - 124px);max-width:90vw}
+#zoom img{display:block;min-width:600px;max-width:min(1600px,max(940px,90vw))}
+#zoom.fit img{min-width:0;max-width:min(90vw,96vw - 22px);max-height:min(75vh,100vh - 124px);max-height:min(75dvh,100dvh - 124px);margin:auto}
+@media(max-width:370px){#zoom button{padding:8px 12px}}
 @media(max-width:970px){
 .bar{gap:30px}nav{gap:20px}#save{display:none}
 .layout{grid-template-columns:minmax(0,1fr) 302px;gap:16px}

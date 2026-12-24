@@ -12,10 +12,6 @@
 #question figure .picture{margin:0 auto}
 #question figure img{object-fit:contain;max-height:520px}
 figcaption{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-top:8px}
-#zoom form{margin-bottom:8px}
-#zoom #fit{color:var(--blue)}
-#zoom img{display:block;max-width:min(1600px,max(940px,90vw))}
-#zoom.fit img{min-width:0;max-width:90vw;max-height:75vh}
 #question pre{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
   margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;line-height:1.65;font-size:15px}
 #question code{font-family:Consolas,"Courier New",monospace}

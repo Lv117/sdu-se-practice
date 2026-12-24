@@ -1,15 +1,6 @@
 'use strict';
 const writtenPractice=(()=>{
   const {el,line,picture,afterToggle}=writtenUI;
-  const zoom=document.getElementById('zoom'),fit=document.getElementById('fit');
-  function fitPicture(active){
-    zoom.classList.toggle('fit',active);
-    fit.textContent=active?'放大查看':'适应窗口';
-    zoom.querySelector('div').scrollTo(0,0);
-  }
-  fit.onclick=()=>fitPicture(!zoom.classList.contains('fit'));
-  zoom.onclose=()=>fitPicture(false);
-
   function table(rows){
     const host=el('div','','case-table'),table=el('table');
     const [labels,...data]=rows;

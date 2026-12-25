@@ -24,11 +24,13 @@ function save(){
   catch{$('saved').textContent='浏览器未允许保存本地进度'}
 }
 // Merged cards appear once, in their most recent paper.
+function latestYear(id){
+  const card=cards.get(id);
+  return Math.max(...(written?Object.keys(card.paper):card.years));
+}
 function newestFirst(a,b){
-  const left=cards.get(a),right=cards.get(b);
-  if(!written)return Math.max(...right.years)-Math.max(...left.years);
-  const year=Math.max(...Object.keys(left.paper));
-  return Math.max(...Object.keys(right.paper))-year||left.paper[year]-right.paper[year];
+  const year=latestYear(a);
+  return latestYear(b)-year||(written?cards.get(a).paper[year]-cards.get(b).paper[year]:0);
 }
 function load(reset=false){
   state.stars??={};
@@ -46,10 +48,10 @@ function load(reset=false){
   const old=reset?null:state.rounds[key];
   const seen=(old?.seen||[]).filter(n=>names.includes(n));
   // An untouched round can still have a saved first card from the previous ordering.
-  const untouched=!state.random&&!state.year&&old?.pos===0&&!seen.length;
+  const untouched=state.random!==true&&!state.year&&old?.pos===0&&!seen.length;
   const current=untouched?null:old?.order[old.pos];
   let order=names;
-  if(state.random==='topics')reviewTopics.sort(order);
+  if(state.random==='topics')reviewTopics.sort(order,id=>state.year||latestYear(id));
   else if(state.random){
     const kept=(old?.order||[]).filter(n=>names.includes(n));
     const added=names.filter(n=>!kept.includes(n));

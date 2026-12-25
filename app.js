@@ -55,9 +55,9 @@ function loadRound(reset=false){
   const newestFirst=db.random===0&&!db.year;
   if(newestFirst)available.sort((a,b)=>bank.get(b).year-bank.get(a).year);
   // An unopened first question may already be saved by the previous ordering.
-  const untouched=newestFirst&&round.pos===0&&!Object.keys(round.picks).length&&!Object.keys(round.seen).length;
+  const untouched=db.random!==1&&!db.year&&round.pos===0&&!Object.keys(round.picks).length&&!Object.keys(round.seen).length;
   const last=untouched?null:round.order[round.pos];
-  ids=db.random===2?reviewTopics.sort(available):db.random===1?round.order.filter(id=>available.includes(id)).concat(shuffle(available.filter(id=>!round.order.includes(id)))):available;
+  ids=db.random===2?reviewTopics.sort(available,id=>bank.get(id).year):db.random===1?round.order.filter(id=>available.includes(id)).concat(shuffle(available.filter(id=>!round.order.includes(id)))):available;
   round.order=ids;
   move(ids.includes(last)?ids.indexOf(last):Math.min(round.pos,ids.length-1));
 }

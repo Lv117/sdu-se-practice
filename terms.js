@@ -14,7 +14,7 @@ const labels=new Map([
 const displayName=name=>written?cards.get(name).title:labels.get(name)??name;
 let state={year:'',random:false,rounds:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(storage)))}catch{}
-let round,shown=false;
+let round,shown=false,activeCard=null;
 for(const year of written?.years??['2018','2019','2020','2021','2022','2023','2024','2025','2026']){
   const label=year==='2026'?(written?.yearLabel??'2026 模拟'):year+' 年';
   $('year').add(new Option(label,year));
@@ -74,7 +74,9 @@ function render(){
   const bar=document.querySelector('progress');bar.max=order.length||1;bar.value=seen.length;
   $('size').textContent='共 '+order.length+' '+unit;
   const list=$('list');
-  const card=cards.get(order[pos]);
+  const cardId=order[pos]??null;
+  if(cardId!==activeCard){activeCard=cardId;questionCopy.reset($('copy'))}
+  const card=cards.get(cardId);
   updateStar();
   $('termCard').hidden=!card;
   $('empty').hidden=!!card;
@@ -130,12 +132,20 @@ function renderTerm(card){
     return span;
   }));
 }
+function formatTerm(card){
+  const blanked=card.parts.map((part,i)=>i%2?'____':part).join('');
+  return `【软件工程 · 名词解释】\n请解释名词：${displayName(card.name)}\n\n定义填空：${blanked}`;
+}
 function updateStar(){
   const starred=!!state.stars[round.order[round.pos]];
   $('count').textContent=[...cards.keys()].filter(id=>state.stars[id]).length;
   $('star').setAttribute('aria-pressed',String(starred));
   $('star').querySelector('span').textContent=starred?'已收藏':'收藏';
 }
+$('copy').onclick=()=>{
+  const card=cards.get(round.order[round.pos]);
+  if(card)questionCopy.run($('copy'),written?written.format(card):formatTerm(card));
+};
 $('star').onclick=()=>{
   const name=round.order[round.pos];
   if(state.stars[name])delete state.stars[name];

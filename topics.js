@@ -30,12 +30,10 @@ const reviewTopics=(()=>{
   ['软件维护', ["2022-选择-9", "2025-选择-7"]]
  ];
  const index=new Map();
- groups.forEach(([name,items],group)=>items.forEach(id=>index.set(id,{name,group,rank:index.size})));
- const rank=id=>index.get(id)?.rank??Infinity;
+ groups.forEach(([name,items],group)=>items.forEach(id=>index.set(id,{name,group})));
  const group=id=>index.get(id)?.group??Infinity;
- function sort(ids,yearOf){
-   return ids.sort((a,b)=>group(a)-group(b)||yearOf(b)-yearOf(a)||rank(a)-rank(b));
- }
+ // Stable sort keeps the caller's year and question-number order inside each topic.
+ function sort(ids){return ids.sort((a,b)=>group(a)-group(b))}
  function show(host,ids,pos,jump){
    host.querySelector('.topic-row')?.remove();
    if(!ids?.length)return;

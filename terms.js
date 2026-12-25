@@ -28,9 +28,25 @@ function latestYear(id){
   const card=cards.get(id);
   return Math.max(...(written?Object.keys(card.paper):card.years));
 }
-function newestFirst(a,b){
-  const year=latestYear(a);
-  return latestYear(b)-year||(written?cards.get(a).paper[year]-cards.get(b).paper[year]:0);
+// Recalled paper order. Keep additional terms from other accounts at the end.
+const termOrder={
+  2018:['软件生命周期', '设计模式', '项目进度', '迭代开发', '功能需求', '测试用例', '重用（复用）', 'β 测试', '组合', '结对编程', '文档缺陷'],
+  2019:['项目进度', '需求', '统一过程（UP）', '用例', '组合', '过载缺陷', '螺旋模型', '测试'],
+  2020:['组合', '结对编程', '设计模式', '项目进度', '文档缺陷', 'β 测试', '功能需求', '重用（复用）', '螺旋模型', '桩模块'],
+  2021:['极限编程（XP）', '统一过程（UP）', '项目成本', '测试用例', 'β 测试', '螺旋模型', '组合', '原型'],
+  2022:['软件体系结构', '敏捷方法', '原型', '非功能需求（质量需求）', '组合', '软件风险', '驱动模块', '顺序内聚', '文档缺陷', '基准测试'],
+  2023:['软件生命周期', '设计模式', '迭代开发', '重用（复用）', '文档缺陷', '项目进度', '功能需求', '结对编程', '测试用例', 'β 测试'],
+  2024:['设计模式', '统一过程（UP）', '敏捷方法', '顺序内聚', 'α 测试', '驱动模块', '过载缺陷', '非功能需求（质量需求）', '软件风险', '项目成本'],
+  2025:['软件工程', '项目成本', '原型', '极限编程（XP）', '测试用例', '组合', 'β 测试', '公共耦合', '螺旋模型', '功能需求'],
+  2026:['软件工程', '过程（软件过程）', '黑盒测试']
+};
+function paperOrder(a,b){
+  const year=state.year||latestYear(a);
+  if(!state.year&&year!==latestYear(b))return latestYear(b)-year;
+  if(written)return cards.get(a).paper[year]-cards.get(b).paper[year];
+  const terms=termOrder[year]||[];
+  const position=id=>terms.includes(id)?terms.indexOf(id):Infinity;
+  return position(a)-position(b);
 }
 function load(reset=false){
   state.stars??={};
@@ -43,15 +59,14 @@ function load(reset=false){
     const t=cards.get(id);
     return !state.year||(written?t.paper[state.year]:t.years.includes(+state.year));
   });
-  if(written&&state.year)names.sort((a,b)=>cards.get(a).paper[state.year]-cards.get(b).paper[state.year]);
-  if(!state.random&&!state.year)names.sort(newestFirst);
+  if(state.random!==true)names.sort(paperOrder);
   const old=reset?null:state.rounds[key];
   const seen=(old?.seen||[]).filter(n=>names.includes(n));
   // An untouched round can still have a saved first card from the previous ordering.
-  const untouched=state.random!==true&&!state.year&&old?.pos===0&&!seen.length;
+  const untouched=state.random!==true&&old?.pos===0&&!seen.length;
   const current=untouched?null:old?.order[old.pos];
   let order=names;
-  if(state.random==='topics')reviewTopics.sort(order,id=>state.year||latestYear(id));
+  if(state.random==='topics')reviewTopics.sort(order);
   else if(state.random){
     const kept=(old?.order||[]).filter(n=>names.includes(n));
     const added=names.filter(n=>!kept.includes(n));

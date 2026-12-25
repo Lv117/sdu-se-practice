@@ -15,10 +15,10 @@ const writtenPractice=(()=>{
   function prompt(card){
     $('name').textContent=card.question;
     $('chapter').textContent='第 '+card.chapter+' 章';
-    const years=Object.keys(card.paper);
+    const years=Object.keys(card.paper).sort((a,b)=>b-a);
     $('years').replaceChildren(...years.map((y,i)=>{
-      const label=y==='2026'?'2026 模拟':y+(i===years.length-1?' 年':'、');
-      return el('span',label);
+      const label=y==='2026'?'2026 模拟':y+(i===years.length-1?' 年':'');
+      return el('span',label+(i<years.length-1?'、':''));
     }));
     const host=$('material');
     host.replaceChildren();

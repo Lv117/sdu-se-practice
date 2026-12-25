@@ -173,6 +173,8 @@ small#save svg{width:14px}
 .feedback summary,#source summary{font-weight:600;cursor:pointer;color:var(--blue)}
 .feedback details div,#source details div{white-space:pre-line;margin-top:6px}
 .feedback h4{margin:12px 0 3px}
+#syncBox .backups summary{cursor:pointer;color:var(--blue);font-size:14px}
+#syncBox .backups button{padding:8px 4px}
 .backups p{margin:7px 0 15px;color:var(--muted);font-size:13px;line-height:1.7}
 .backups div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .backups button{font-size:14px;font-weight:600;border:1px solid #d8e1ee;border-radius:9px;min-height:42px;gap:6px;color:#435672}

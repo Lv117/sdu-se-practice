@@ -18,6 +18,11 @@
  <input type="password" autocomplete="off" aria-label="同步令牌" placeholder="粘贴 github_pat_ 开头的令牌">
  <p>令牌会保存在此浏览器，仅用于访问 GitHub。请在个人设备上使用，到期后重新连接。</p></section>
  <form method="dialog"><button>关闭</button><button type="button" id="unlink">断开</button><button type="button" class="primary" id="linkSync">连接同步</button></form>`;
+ const backups=document.querySelector('details.backups');
+ if(backups){
+   dlg.querySelector('form').before(backups);
+   backups.hidden=false;
+ }
  document.body.append(dlg);
  const input=dlg.querySelector('input'),info=dlg.querySelector('p'),link=dlg.querySelector('#linkSync');
  let token,base,busy=false,timer,previous=JSON.stringify(current());

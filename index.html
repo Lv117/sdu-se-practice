@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="style.css?v=fit1">
 <script defer src="bank.js?v=cohesion1"></script><script defer src="topics.js?v=2"></script><script defer src="app.js?v=fit1"></script>
 <script defer src="zoom.js?v=1"></script>
-<script defer src="sync.js?v=cases1"></script></head><body>
+<script defer src="sync.js?v=backup1"></script></head><body>
 <header><div class="wrap bar">
 <h1><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2563eb"/><path d="M7 10Q13 9 18 12Q23 9 29 10V25Q23 24 18 27Q13 24 7 25ZM18 12V27" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>软件工程</h1>
 <div class="sections" role="navigation" aria-label="练习板块"><a class="index-entry" href="index.html" aria-current="page">选择判断</a><a class="terms-entry" href="terms.html">名词解释</a><a class="short-entry" href="short.html">简答题</a><a class="cases-entry" href="cases.html">综合题</a></div>
@@ -21,13 +21,14 @@
 </div>
 <div class="layout">
 <section class="panel" id="question"></section>
-<aside><section class="panel" id="stats"></section><section class="panel" id="sheet"></section><section class="panel backups">
-<h2>选择判断 · 进度备份</h2>
-<p>备份所有练习进度、错题和收藏，不含名词解释和简答题。</p>
-<div><button id="export"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载备份</button>
-<button id="import"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>从备份恢复</button></div><input type="file" id="file" accept=".json" hidden></section></aside>
+<aside><section class="panel" id="stats"></section><section class="panel" id="sheet"></section></aside>
 </div>
 </main>
+<details class="backups" hidden>
+<summary>选择判断 · 本地备份</summary>
+<p>仅备份选择判断的练习进度、错题和收藏。</p>
+<div><button id="export"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载备份</button>
+<button id="import"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>从备份恢复</button></div><input type="file" id="file" accept=".json" hidden></details>
 <dialog id="confirmReset"><h2>重置当前练习？</h2><p>只清除当前筛选和顺序下的作答与进度。错题记录、答错次数和收藏都会保留。</p><form method="dialog"><button>取消</button><button class="primary" value="yes">确认重置</button></form></dialog>
 <dialog id="zoom"><form method="dialog"><button type="button" id="fit">放大查看</button><button>关闭大图 ×</button></form><div><img alt="放大的题图"></div></dialog>
 </body></html>

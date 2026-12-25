@@ -18,7 +18,7 @@ const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"
 document.querySelectorAll('[data-ico]').forEach(e=>e.innerHTML=icon(e.dataset.ico));
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const year=$('#year'),type=$('#type'),storageKey='sdu.se.quiz.v1';
-for(let i=2018;i<=2026;i++)year.add(new Option(i===2026?'2026 模拟题':i+' 年',i));
+for(let i=2026;i>=2018;i--)year.add(new Option(i===2026?'2026 模拟题':i+' 年',i));
 const bank=new Map(BANK.map(q=>[q.id,q]));
 const hasPending=BANK.some(item=>!item.key);
 const modes=['题库练习','错题本','我的收藏','存疑题'];
@@ -52,7 +52,11 @@ function loadRound(reset=false){
   round=db.rounds[active]??={order:[],pos:0,picks:{},seen:{}};
   const available=BANK.filter(r=>(!db.year||r.year==db.year)&&(!db.type||r.type===db.type)&&
     [r.key,db.wrong[r.id],db.stars[r.id],!r.key][db.mode]).map(r=>r.id);
-  const last=round.order[round.pos];
+  const newestFirst=db.random===0&&!db.year;
+  if(newestFirst)available.sort((a,b)=>bank.get(b).year-bank.get(a).year);
+  // An unopened first question may already be saved by the previous ordering.
+  const untouched=newestFirst&&round.pos===0&&!Object.keys(round.picks).length&&!Object.keys(round.seen).length;
+  const last=untouched?null:round.order[round.pos];
   ids=db.random===2?reviewTopics.sort(available):db.random===1?round.order.filter(id=>available.includes(id)).concat(shuffle(available.filter(id=>!round.order.includes(id)))):available;
   round.order=ids;
   move(ids.includes(last)?ids.indexOf(last):Math.min(round.pos,ids.length-1));

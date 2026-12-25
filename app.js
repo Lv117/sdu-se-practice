@@ -52,7 +52,13 @@ function loadRound(reset=false){
   round=db.rounds[active]??={order:[],pos:0,picks:{},seen:{}};
   const available=BANK.filter(r=>(!db.year||r.year==db.year)&&(!db.type||r.type===db.type)&&
     [r.key,db.wrong[r.id],db.stars[r.id],!r.key][db.mode]).map(r=>r.id);
-  if(db.random!==1)available.sort((a,b)=>bank.get(b).year-bank.get(a).year||bank.get(a).num-bank.get(b).num);
+  if(db.random!==1){
+    const typeOrder={判断:0,选择:1,填空:2};
+    available.sort((a,b)=>{
+      const left=bank.get(a),right=bank.get(b);
+      return right.year-left.year||typeOrder[left.type]-typeOrder[right.type]||left.num-right.num;
+    });
+  }
   // An unopened first question may already be saved by the previous ordering.
   const untouched=db.random!==1&&round.pos===0&&!Object.keys(round.picks).length&&!Object.keys(round.seen).length;
   const last=untouched?null:round.order[round.pos];

@@ -64,6 +64,7 @@ function load(reset=false){
   go(round.pos);
 }
 function go(i){
+  document.dispatchEvent(new Event('question-change'));
   round.pos=i;shown=false;
   render();window.scrollTo(0,0);
 }
@@ -129,6 +130,12 @@ function renderTerm(card){
     else{span.dataset.blank=part;span.setAttribute('role','img');span.setAttribute('aria-label','空格 '+((i+1)/2))}
     return span;
   }));
+}
+function formatQuestion(formatImage){
+  const card=cards.get(round.order[round.pos]);
+  if(written)return written.format(card,formatImage);
+  const blanked=card.parts.map((part,i)=>i%2?'____':part).join('');
+  return `【软件工程 · 名词解释】\n请解释名词：${displayName(card.name)}\n\n定义填空：${blanked}`;
 }
 function updateStar(){
   const starred=!!state.stars[round.order[round.pos]];

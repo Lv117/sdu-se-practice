@@ -69,5 +69,19 @@ const writtenPractice=(()=>{
     $('references').replaceChildren(...(shown?references(card):[]));
   }
 
-  return {kind:'short',label:'简答题',questions:SHORT_QUESTIONS,render,afterToggle};
+  function format(card,formatImage){
+    const lines=['【软件工程 · 简答题】',card.question];
+    if(card.example)lines.push('','练习示例：'+card.example);
+    if(card.practice)lines.push('','补充情境：'+card.practice);
+    if(card.diagram)lines.push('','补绘练习图 · 原图缺失',formatImage(card.diagram));
+    if(card.table){
+      lines.push('','附表（酒店数据库管理用例规约）：');
+      for(const [field,value] of card.table){
+        lines.push(`${field}：${value.replace(/\n/g,'\n  ')}`);
+      }
+    }
+    return lines.join('\n');
+  }
+
+  return {kind:'short',label:'简答题',questions:SHORT_QUESTIONS,render,format,afterToggle};
 })();

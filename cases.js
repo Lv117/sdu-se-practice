@@ -92,5 +92,27 @@ const writtenPractice=(()=>{
     $('references').replaceChildren(...(shown?references(card):[]));
   }
 
-  return {kind:'cases',label:'综合题',yearLabel:'2026 课堂示例',questions,years,render,afterToggle};
+  function formatTable(rows){
+    const [header,...body]=rows;
+    const row=cols=>'| '+cols.map(c=>String(c).replace(/\|/g,'\\|').replace(/\n/g,' ')).join(' | ')+' |';
+    return [row(header),'| '+header.map(()=>'---').join(' | ')+' |',...body.map(row)].join('\n');
+  }
+
+  function formatBlock(b,formatImage){
+    if(typeof b==='string')return b.replaceAll('**','');
+    if(b.rows)return formatTable(b.rows);
+    if(b.code)return '```\n'+b.code+'\n```';
+    if(b.image)return formatImage(b);
+    if(b.shared)return ['【'+b.label+'】',...b.shared.map(part=>formatBlock(part,formatImage))].join('\n');
+    if(b.heading)return b.heading;
+    if(b.label)return b.label+'：'+b.text;
+    return b.context.replaceAll('**','');
+  }
+
+  function format(card,formatImage){
+    const body=card.material.map(b=>formatBlock(b,formatImage)).filter(Boolean);
+    return [`【软件工程 · 综合题】\n${card.question}`,...body].join('\n\n');
+  }
+
+  return {kind:'cases',label:'综合题',yearLabel:'2026 课堂示例',questions,years,render,format,afterToggle};
 })();

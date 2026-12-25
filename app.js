@@ -7,6 +7,7 @@ const paths={
  shuffle:'M3 6h3c5 0 7 12 12 12h3l-3-3 M21 18l-3 3 M3 18h3q2 0 4-3 M14 9q2-3 4-3h3l-3-3 M21 6l-3 3',
  reset:'M4 10a8.5 8.5 0 1 1 1 7 M4 4v6h6',
  star:'M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1z',
+ copy:'M9 9h11v11H9z M6 15H4V4h11v2',
  ok:'M4 12l5 5L20 6',no:'M6 6l12 12M18 6L6 18',
  back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',
  disk:'M4 3h13l4 4v14H4z M8 3v6h8V3 M8 21v-7h9v7',
@@ -80,6 +81,7 @@ function answer(c){
   render();
 }
 const options=i=>q.options[i]||q.options[0];
+const slotPrompts={'2022-选择-8':['关键路径长度','关键路径条数','EH 的冗余时间'],'2025-选择-1':['从 A 到 J 的关键路径','从 C 开始的活动的空闲时间']};
 const picture=(src,alt)=>src?`<button class="picture" title="点击放大"><img src="${src}" alt="${alt}"></button>`:'';
 function choiceLabel(key,text,tf){
   // Keep a circled key and its label on the same text baseline.
@@ -93,9 +95,8 @@ function choices(){
     return `<div class="notes">${lines}</div><p class="warn">不计分 · ${q.reason}</p><button id="reveal" class="outline">${round.seen[q.id]?'收起辨析':'查看参考辨析'}</button>`;
   }
   const c=sel[slot],correct=q.key[slot];
-  const prompts={'2022-选择-8':['关键路径长度','关键路径条数','EH 的冗余时间'],'2025-选择-1':['从 A 到 J 的关键路径','从 C 开始的活动的空闲时间']};
   const tabs=multi?`<div class="blanks">${[...q.key].map((v,i)=>`<button data-slot="${i}" ${i>sel.length?'disabled':''} class="${i===slot?'current ':''}${sel[i]?sel[i]===v?'good':'bad':''}">${escapeText((q.id==='2026-选择-4'?'ABC'[i]+' 空':'第 '+(i+1)+' 空')+(sel[i]?' · '+sel[i]:''))}</button>`).join('')}</div>`:'';
-  return tabs+(prompts[q.id]?'<h3 class="prompt">'+prompts[q.id][slot]+'</h3>':'')+`<div class="choices ${tf?'tf':Object.keys(options(slot)).length>5?'compact':''}">${Object.entries(options(slot)).map(([v,t])=>{
+  return tabs+(slotPrompts[q.id]?'<h3 class="prompt">'+slotPrompts[q.id][slot]+'</h3>':'')+`<div class="choices ${tf?'tf':Object.keys(options(slot)).length>5?'compact':''}">${Object.entries(options(slot)).map(([v,t])=>{
     const style=!c?'':v===correct?'good':v===c?'bad':'';
     return `<button data-choice="${v}" ${c?'disabled':''} class="${style}">${choiceLabel(v,t,tf)}${style?icon(style==='good'?'ok':'no'):''}</button>`;
   }).join('')}</div>`+(multi&&c?`<div class="step"><strong class="${c===correct?'green':'red'}">本空${c===correct?'正确':'错误'} · 答案 ${escapeText(correct)}</strong>${slot+1<q.key.length?'<button class="primary" data-slot="'+(slot+1)+'">下一空 →</button>':''}</div>`:'');
@@ -186,11 +187,32 @@ function displayStem(item){
   if(item.type!=='判断')return stem;
   return stem.replace(/\s*[（(]\s*[）)]\s*/g,'').replace('追加错误处理。应从','追加错误处理，应从');
 }
+function formatChoiceLine(key,text){
+  return /^[①-⑳]$/.test(key)?`${key} ${text}`:`${key}. ${text}`;
+}
+function formatQuestion(formatImage){
+  const item=q;
+  const lines=[`【软件工程 · ${item.type}题】`,displayStem(item)];
+  if(item.img)lines.push('',formatImage({image:item.img,alt:'项目活动图'}));
+  if(item.type!=='判断'&&item.options.length){
+    if(item.options.length===1){
+      lines.push('');
+      if(item.key.length>1)lines.push(`共用选项（共 ${item.key.length} 空）：`);
+      lines.push(...Object.entries(item.options[0]).map(([k,v])=>formatChoiceLine(k,v)));
+    }else{
+      item.options.forEach((opt,i)=>{
+        const hint=slotPrompts[item.id]?.[i];
+        lines.push('',`第 ${i+1} 空${hint?'（'+hint+'）':''}：`,...Object.entries(opt).map(([k,v])=>formatChoiceLine(k,v)));
+      });
+    }
+  }
+  return lines.join('\n');
+}
 function question(){
   if(!q)return `<div class="empty"><h2>${db.year||db.type?'当前筛选下没有题目':['暂无题目','错题本是空的','还没有收藏题目','暂无存疑题'][db.mode]}</h2><p>${db.year||db.type?'可以调整年份或题型再试。':db.mode===1?'答错的题目会自动加入这里。':'点击题目右上角的星标即可收藏。'}</p><button class="primary" id="clear">${db.year||db.type?'清除筛选':'返回题库练习'}</button></div>`;
   const id=q.id,star=db.stars[id],pos=round.pos,first=ids.findIndex(x=>!status(x)||status(x)==='part');
   return `<div class="meta"><span class="pill">${q.type}题</span><span>${q.year} 年 · 第 ${q.num} 题</span><span class="kind">${q.kind}${q.original&&q.kind==='回忆原题'?' · 修订':''}</span>
-  <button id="star" aria-pressed="${!!star}">${icon('star')}${star?'已收藏':'收藏'}</button></div>
+  <div class="meta-actions"><button id="copy" type="button" title="复制题目" aria-label="复制题目" aria-live="polite">${icon('copy')}<span>复制</span></button><button id="star" type="button" title="收藏" aria-pressed="${!!star}">${icon('star')}<span>${star?'已收藏':'收藏'}</span></button></div></div>
   <h2 class="stem">${escapeText(displayStem(q))}</h2>${picture(q.img,'项目活动图')}
   ${choices()}<div aria-live="polite">${feedback()}</div>
   ${db.counts[id]?`<div class="history">累计答错 ${db.counts[id]} 次 ${db.wrong[id]?'<button id="remove">移出错题本</button>':''}</div>`:''}
